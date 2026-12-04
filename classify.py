@@ -26,6 +26,7 @@ import re
 import html
 import unicodedata
 from collections import defaultdict, Counter
+from functools import lru_cache
 
 # --- Taxonomy Definition ---
 
@@ -523,6 +524,15 @@ def determine_tier(domain, subtopic, title, doc_type=None):
     return "admin"
 
 
+@lru_cache(maxsize=None)
+def keyword_pattern(keyword):
+    normalized = normalize_text(keyword)
+    escaped = re.escape(normalized)
+    if re.match(r'^[a-z0-9\s\-]+$', normalized):
+        return re.compile(rf'''(?:^|[\s,.\-—–/()"']){escaped}(?:$|[\s,.\-—–/()"'])''')
+    return re.compile(escaped)
+
+
 def score_document(title, circular_no, filename, ocr_text):
     """
     Score a document across all taxonomy domains and subtopics using weighted evidence:
@@ -546,36 +556,31 @@ def score_document(title, circular_no, filename, ocr_text):
 
         for subtopic_id, subtopic_info in domain_info["subtopics"].items():
             for kw in subtopic_info["keywords"]:
-                kw_norm = normalize_text(kw)
-                if re.match(r'^[a-z0-9\s\-]+$', kw_norm):
-                    escaped = re.escape(kw_norm)
-                    pattern = rf'(?:^|[\s,.\-—–/()"\']){escaped}(?:$|[\s,.\-—–/()"\'])'
-                else:
-                    pattern = re.escape(kw_norm)
+                pattern = keyword_pattern(kw)
 
                 # 1. Title match (5x weight)
-                if re.search(pattern, norm_title):
+                if pattern.search(norm_title):
                     pts = 5.0
                     domain_scores[domain_id] += pts
                     subtopic_matches[domain_id][subtopic_id] += pts
                     matched_keywords[domain_id].add(f"title:{kw}")
 
                 # 2. Circular No match (3x weight)
-                if re.search(pattern, norm_cno):
+                if pattern.search(norm_cno):
                     pts = 3.0
                     domain_scores[domain_id] += pts
                     subtopic_matches[domain_id][subtopic_id] += pts
                     matched_keywords[domain_id].add(f"cno:{kw}")
 
                 # 3. Filename match (3x weight)
-                if re.search(pattern, norm_fname):
+                if pattern.search(norm_fname):
                     pts = 3.0
                     domain_scores[domain_id] += pts
                     subtopic_matches[domain_id][subtopic_id] += pts
                     matched_keywords[domain_id].add(f"fname:{kw}")
 
                 # 4. OCR text match (1x weight)
-                if norm_ocr and re.search(pattern, norm_ocr):
+                if norm_ocr and pattern.search(norm_ocr):
                     pts = 1.0
                     domain_scores[domain_id] += pts
                     subtopic_matches[domain_id][subtopic_id] += pts
@@ -670,6 +675,7 @@ def generate_network_data(assignments, documents, min_strength=None):
     # 3. Aggregate co-occurrences
     link_counts = Counter()
     link_examples = defaultdict(list)
+    link_document_ids = defaultdict(set)
 
     for r in assignments:
         doc_id = r[0]
@@ -683,6 +689,7 @@ def generate_network_data(assignments, documents, min_strength=None):
                 if s in node_set and s != p_domain:
                     pair = tuple(sorted([p_domain, s]))
                     link_counts[pair] += 1
+                    link_document_ids[pair].add(doc_id)
                     if len(link_examples[pair]) < 5:
                         link_examples[pair].append(doc_id)
 
@@ -692,6 +699,7 @@ def generate_network_data(assignments, documents, min_strength=None):
                 if p_domain in node_set and p_domain != hub_id:
                     pair = tuple(sorted([hub_id, p_domain]))
                     link_counts[pair] += 1
+                    link_document_ids[pair].add(doc_id)
                     if len(link_examples[pair]) < 5:
                         link_examples[pair].append(doc_id)
 
@@ -703,7 +711,8 @@ def generate_network_data(assignments, documents, min_strength=None):
                 "source": src,
                 "target": tgt,
                 "value": count,
-                "example_ids": link_examples[(src, tgt)]
+                "example_ids": link_examples[(src, tgt)],
+                "document_ids": sorted(link_document_ids[(src, tgt)])
             })
 
     return {
@@ -1115,6 +1124,7 @@ def run_classification():
     with open(os.path.join(out_dir, 'assignments.json'), 'w', encoding='utf-8') as f:
         json.dump({
             "version": 3,
+            "build_id": catalog_data.get("build_id"),
             "total_documents": len(assignments),
             "columns": ["id", "domain", "subtopic", "conf", "fy", "secondary_domains", "tier", "division", "sub_division", "doc_type"],
             "rows": assignments
@@ -1124,6 +1134,7 @@ def run_classification():
     all_fys = sorted(list(fy_domain_counts.keys()))
     summary_export = {
         "version": 3,
+        "build_id": catalog_data.get("build_id"),
         "total_documents": len(documents),
         "tiers": dict(tier_counts),
         "fy_tiers": {fy: dict(fy_tier_counts[fy]) for fy in all_fys},
@@ -1183,11 +1194,13 @@ def run_classification():
 
     # 5d. network.json (co-occurrence graph)
     network_data = generate_network_data(assignments, documents)
+    network_data["build_id"] = catalog_data.get("build_id")
     with open(os.path.join(out_dir, 'network.json'), 'w', encoding='utf-8') as f:
         json.dump(network_data, f, ensure_ascii=False, indent=2)
 
     # 5e. milestones.json (policy eras and landmark chronicle)
     milestones_data = generate_milestones_data(documents)
+    milestones_data["build_id"] = catalog_data.get("build_id")
     with open(os.path.join(out_dir, 'milestones.json'), 'w', encoding='utf-8') as f:
         json.dump(milestones_data, f, ensure_ascii=False, indent=2)
 

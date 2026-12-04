@@ -81,16 +81,19 @@
         try {
             // Load compact initial assets in parallel
             const [taxResp, sumResp, netResp, msResp] = await Promise.all([
-                fetch('data/topics/taxonomy.json').then(r => r.json()),
-                fetch('data/topics/summary.json').then(r => r.json()),
-                fetch('data/topics/network.json').then(r => r.json()),
-                fetch('data/topics/milestones.json').then(r => r.json()),
+                fetch('data/topics/taxonomy.json', { cache: 'no-cache' }).then(r => r.json()),
+                fetch('data/topics/summary.json', { cache: 'no-cache' }).then(r => r.json()),
+                fetch('data/topics/network.json', { cache: 'no-cache' }).then(r => r.json()),
+                fetch('data/topics/milestones.json', { cache: 'no-cache' }).then(r => r.json()),
             ]);
 
             state.taxonomy = taxResp;
             state.summary = sumResp;
             state.network = netResp;
             state.milestones = msResp;
+
+            await ensureAssignmentsAndCatalog();
+            updateMetrics();
 
             // Populate filter selects
             populateFilters();
@@ -109,17 +112,23 @@
             updateMetrics();
         } catch (err) {
             console.error('Failed to initialize Policy Intelligence Hub:', err);
+            elements.treemapContainer.textContent = 'Unable to load the archive. Refresh the page to try again.';
         }
     }
 
     async function ensureAssignmentsAndCatalog() {
         if (!state.assignments || !state.catalog) {
             const [assignResp, catResp] = await Promise.all([
-                state.assignments ? Promise.resolve(null) : fetch('data/topics/assignments.json').then(r => r.json()),
-                state.catalog ? Promise.resolve(null) : fetch('data/search/catalog.json').then(r => r.json()),
+                state.assignments ? Promise.resolve(null) : fetch('data/topics/assignments.json', { cache: 'no-cache' }).then(r => r.json()),
+                state.catalog ? Promise.resolve(null) : fetch('data/search/catalog.json', { cache: 'no-cache' }).then(r => r.json()),
             ]);
             if (assignResp) state.assignments = assignResp;
             if (catResp) state.catalog = catResp;
+            const buildId = state.catalog.build_id;
+            const assets = [state.assignments, state.summary, state.network, state.milestones];
+            if (assets.some(asset => (asset.build_id || null) !== (buildId || null))) {
+                throw new Error('Archive assets are out of sync. Refresh the page to try again.');
+            }
         }
     }
 
@@ -300,37 +309,17 @@
         }
     }
 
+    function filteredRows() {
+        return ExplorerData.filterRows(state.assignments.rows, state);
+    }
+
     function updateMetrics() {
-        const { summary, activeTier, selectedFY, selectedDivision } = state;
-        if (!summary) return;
-
-        let total = summary.total_documents;
-        if (activeTier === 'policy') total = summary.tiers?.policy || 3597;
-        else if (activeTier === 'admin') total = summary.tiers?.admin || 5937;
-
-        if (selectedFY) {
-            const fyTotal = summary.year_totals?.[selectedFY] || 0;
-            const fyTiers = summary.fy_tiers?.[selectedFY] || {};
-            if (activeTier === 'policy') total = fyTiers.policy || 0;
-            else if (activeTier === 'admin') total = fyTiers.admin || 0;
-            else total = fyTotal;
-        }
-
-        if (selectedDivision) {
-            total = summary.divisions?.[selectedDivision] || total;
-        }
-
-        if (state.selectedDocType) {
-            total = summary.doc_types?.[state.selectedDocType] || total;
-        }
-
-        elements.statVisibleDocs.textContent = total.toLocaleString('en-IN');
-        elements.statVisibleDomains.textContent = Object.keys(summary.domains || {}).length;
-
-        const lang = summary.language_counts || {};
-        const both = lang.both || 0;
-        const sumAll = summary.total_documents || 1;
-        elements.statBilingualPct.textContent = `${Math.round((both / sumAll) * 100)}%`;
+        if (!state.assignments || !state.catalog) return;
+        const rows = filteredRows();
+        const summary = ExplorerData.summarize(rows, state.catalog.documents);
+        elements.statVisibleDocs.textContent = rows.length.toLocaleString('en-IN');
+        elements.statVisibleDomains.textContent = summary.domains.size;
+        elements.statBilingualPct.textContent = `${rows.length ? Math.round(summary.bilingual / rows.length * 100) : 0}%`;
     }
 
     // --- View 1: Policy Atlas (Treemap) ---
@@ -344,16 +333,10 @@
 
         // Build hierarchical dataset based on active filters
         const rootData = { name: 'EPFO Policy Taxonomy', children: [] };
-        const { taxonomy, summary, activeTier, selectedFY, zoomDomain } = state;
+        const { taxonomy, zoomDomain } = state;
+        const counts = ExplorerData.summarize(filteredRows(), state.catalog.documents).subtopics;
 
         Object.entries(taxonomy).forEach(([dId, dInfo]) => {
-            if (dId === 'unclassified' && activeTier === 'policy') return;
-
-            // Tier filtering
-            const isPolicyDomain = ['pension_eps', 'compliance_recovery', 'exempted_establishments', 'finance_accounts_invest', 'it_digital_services', 'social_security_schemes', 'citizen_services_rti'].includes(dId);
-            if (activeTier === 'policy' && !isPolicyDomain) return;
-            if (activeTier === 'admin' && isPolicyDomain) return;
-
             if (zoomDomain && zoomDomain !== dId) return;
 
             const domainNode = {
@@ -364,10 +347,7 @@
             };
 
             Object.entries(dInfo.subtopics).forEach(([sId, sInfo]) => {
-                let count = sInfo.count || 0;
-                if (selectedFY && summary.subtopic_timeline?.[selectedFY]?.[dId]?.[sId] !== undefined) {
-                    count = summary.subtopic_timeline[selectedFY][dId][sId];
-                }
+                const count = counts.get(`${dId}:${sId}`) || 0;
                 if (count > 0) {
                     domainNode.children.push({
                         id: sId,
@@ -498,6 +478,7 @@
     // --- View 2: Policy Network (D3 Force Graph) ---
 
     function renderNetwork() {
+        if (state.simulation) state.simulation.stop();
         const container = elements.networkContainer;
         container.innerHTML = '';
 
@@ -506,7 +487,7 @@
         const width = container.clientWidth || 700;
         const height = container.clientHeight || 560;
 
-        const { nodes: rawNodes, links: rawLinks } = state.network;
+        const { nodes: rawNodes, links: rawLinks } = ExplorerData.filterNetwork(state.network, filteredRows());
         const threshold = state.networkThreshold;
 
         // Filter links by threshold
@@ -759,8 +740,7 @@
 
         document.getElementById('btnOpenNodeDrawer').addEventListener('click', () => {
             openDrawer({
-                domain: node.id.startsWith('hub_') ? null : node.id,
-                search: node.is_hub ? node.name : null,
+                ids: [...new Set(links.flatMap(link => link.document_ids || link.example_ids || []))],
                 title: node.name
             });
         });
@@ -806,7 +786,12 @@
         const { milestones: msData } = state;
         if (!msData) return;
 
-        const { eras, milestones } = msData;
+        const ids = new Set(filteredRows().map(row => row[0]));
+        const milestones = msData.milestones.map(milestone => ({
+            ...milestone,
+            circular_ids: (milestone.circular_ids || []).filter(id => ids.has(id))
+        })).filter(milestone => milestone.circular_ids.length);
+        const eras = msData.eras.filter(era => milestones.some(milestone => milestone.era === era.id));
 
         // Render Quick Jump Buttons
         elements.eraButtonsBar.innerHTML = eras.map((era, i) => `
@@ -876,8 +861,13 @@
     // --- View 4: Division Matrix (Heatmap) ---
 
     function renderMatrix() {
-        const { summary } = state;
-        if (!summary) return;
+        if (!state.assignments) return;
+        const counts = ExplorerData.summarize(filteredRows(), state.catalog.documents);
+        const summary = {
+            financial_years: Object.keys(counts.years).sort(),
+            divisions: counts.divisions,
+            fy_divisions: counts.years
+        };
 
         const container = elements.matrixContainer;
         container.innerHTML = '';
@@ -971,24 +961,14 @@
         // Lazy load catalog & assignments if not ready
         await ensureAssignmentsAndCatalog();
 
-        let matchingRows = [];
-        const { rows } = state.assignments;
-
-        if (ids && Array.isArray(ids)) {
-            const idSet = new Set(ids);
-            matchingRows = rows.filter(r => idSet.has(r[0]));
-        } else {
-            matchingRows = rows.filter(r => {
-                // r = [id, domain, subtopic, conf, fy, secondaries, tier, division, sub_division, doc_type]
-                if (domain && r[1] !== domain) return false;
-                if (subtopic && r[2] !== subtopic) return false;
-                if (division && r[7] !== division) return false;
-                if (fy && r[4] !== fy) return false;
-                if (state.activeTier !== 'all' && r[6] !== state.activeTier) return false;
-                if (state.selectedDocType && r[9] !== state.selectedDocType) return false;
-                return true;
-            });
-        }
+        const idSet = ids ? new Set(ids) : null;
+        const matchingRows = filteredRows().filter(row =>
+            (!idSet || idSet.has(row[0])) &&
+            (!domain || row[1] === domain) &&
+            (!subtopic || row[2] === subtopic) &&
+            (!division || row[7] === division) &&
+            (!fy || row[4] === fy)
+        );
 
         state.drawerRows = matchingRows;
         elements.drawerSubtitle.textContent = `${matchingRows.length.toLocaleString('en-IN')} circulars found`;

@@ -83,13 +83,13 @@ The primary way to interact with this project is through the `fetch.py` script.
     ```bash
     python fetch.py --action search
     ```
-    Run this after manually changing any `circulars-*.json` or `index-*.json` file. The `fetch`, `index`, and `all` actions rebuild these assets automatically.
+    Run this after manually changing any `circulars-*.json` or `index-*.json` file. It rebuilds search and topic assets together. The `fetch`, `index`, and `all` actions also rebuild both sets of assets automatically.
 
 5.  **Rebuild Topic Explorer Assets:**
     ```bash
     python fetch.py --action topics
     ```
-    This classifies the current catalog and generates the compact topic, timeline, comparison, language, confidence, and seasonality summaries used by `explore.html`. The `all` action runs this step automatically.
+    This classifies the current catalog and generates the compact topic, timeline, comparison, language, confidence, and seasonality summaries used by `explore.html`. The `fetch`, `index`, `search`, and `all` actions run this step automatically.
 
 ## Policy Intelligence Hub
 

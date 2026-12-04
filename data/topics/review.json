@@ -1,6 +1,6 @@
 {
-  "unclassified_count": 1727,
-  "review_count": 2630,
+  "unclassified_count": 1447,
+  "review_count": 2365,
   "sample": [
     {
       "id": 10,
@@ -9,14 +9,6 @@
       "fy": "2026-2027",
       "confidence": "low",
       "assigned_domain": "exempted_establishments"
-    },
-    {
-      "id": 25,
-      "title": "Revision of Fee payable to panel advocates of the Central Board/EPFO - Regarding",
-      "circular_no": "No. Legal Consultation-Part (1)Circular/E50586/2759",
-      "fy": "2026-2027",
-      "confidence": "low",
-      "assigned_domain": "legal_litigation"
     },
     {
       "id": 29,
@@ -67,6 +59,14 @@
       "assigned_domain": "compliance_recovery"
     },
     {
+      "id": 80,
+      "title": "Training programme on “Social Security Code 2020 & CITES 2.01” scheduled to be held from 20th - 24th April, 2026 स/ V10/PDUNASS/CoSS,2020&CITES2.01/2026/36 dated 13/04/2026",
+      "circular_no": "स/ V10/PDUNASS/CoSS,2020&CITES2.01/2026/36",
+      "fy": "2026-2027",
+      "confidence": "low",
+      "assigned_domain": "it_digital_services"
+    },
+    {
       "id": 83,
       "title": "Holding meeting of EPF Central Staff Welfare Committee & EPF Central Sports Promotion Board – forwarding agenda items for discussion - regarding",
       "circular_no": "No. HRD-II/meeting/CSWC&CSPB/2024 (E-986819)/1",
@@ -78,6 +78,14 @@
       "id": 91,
       "title": "Circular for Additional charge to Accounts Officers in the absence of sufficient number of APFCs in the Office- Regarding HRD-1/8/2024/Misc-Circulars/1529 dated 24/03/2026",
       "circular_no": "HRD-1/8/2024/Misc-Circulars/1529",
+      "fy": "2025-2026",
+      "confidence": "low",
+      "assigned_domain": "hr_personnel_cadre"
+    },
+    {
+      "id": 95,
+      "title": "Probationary Examination for Assistant Provident Fund Commissioner (Probationers)- Regarding V5/PDUNASS/2025-26/APFC Prob. Exam/II/891 dated 19/03/2026",
+      "circular_no": "V5/PDUNASS/2025-26/APFC Prob. Exam/II/891",
       "fy": "2025-2026",
       "confidence": "low",
       "assigned_domain": "hr_personnel_cadre"
@@ -187,6 +195,14 @@
       "assigned_domain": "hr_personnel_cadre"
     },
     {
+      "id": 204,
+      "title": "Revised rate of interest for Q3 with regard to Staff Provident Fund for the year 2025-26 in EPFO - Regarding संख्या: एच. आर. डी./3 (2) 2012/एसपीएफ/1448 dated 27/10/2025",
+      "circular_no": "संख्या: एच. आर. डी./3 (2) 2012/एसपीएफ/1448",
+      "fy": "2025-2026",
+      "confidence": "low",
+      "assigned_domain": "finance_accounts_invest"
+    },
+    {
       "id": 206,
       "title": "Circular on \" Instructions for ensuring fairness, transparency and accuracy in Audit process\" - Regarding",
       "circular_no": "No. Audit/PolicymatterCirculars/2025/40",
@@ -195,9 +211,9 @@
       "assigned_domain": "finance_accounts_invest"
     },
     {
-      "id": 218,
-      "title": "Nomination for training program on \"Vigilance Administration and Disciplinary Proceedings\" - Regarding",
-      "circular_no": "No.V8/13/8/2025-26/PDUNASS/trg-cal-2025-26/478",
+      "id": 231,
+      "title": "Probationary Examination for Junior Translation Officer (Probationers)- Regarding V5/PDUNASS/2025-26/Junior Translation Officer Prob. Exam/1/1455 dated 25/09/2025",
+      "circular_no": "V5/PDUNASS/2025-26/Junior Translation Officer Prob. Exam/1/1455",
       "fy": "2025-2026",
       "confidence": "low",
       "assigned_domain": "hr_personnel_cadre"
@@ -209,14 +225,6 @@
       "fy": "2025-2026",
       "confidence": "low",
       "assigned_domain": "finance_accounts_invest"
-    },
-    {
-      "id": 238,
-      "title": "Simplification/Revision of Delegation of Power for exceptional transactions – Regarding",
-      "circular_no": "No. Finance/Coord/Taskforce-Delegationofpowers/2024/34",
-      "fy": "2025-2026",
-      "confidence": "low",
-      "assigned_domain": "it_digital_services"
     },
     {
       "id": 239,
@@ -235,20 +243,20 @@
       "assigned_domain": "hr_personnel_cadre"
     },
     {
-      "id": 244,
-      "title": "Acceptance of resignation from the services of EPFO in respect of Smt. Surjeet Choudhary, Regional P.F. Commissioner-II, Head Office – Regarding",
-      "circular_no": "No. HRM-I/A.10 (50)2013/655/Pt./767",
-      "fy": "2025-2026",
-      "confidence": "low",
-      "assigned_domain": "hr_personnel_cadre"
-    },
-    {
       "id": 247,
       "title": "Redistribution of EO/AO cadres in Bengaluru Zone - Regarding HRD/56/2023/RationalisationofBigRegionalOffices/1411 dated 09/09/2025",
       "circular_no": "HRD/56/2023/RationalisationofBigRegionalOffices/1411",
       "fy": "2025-2026",
       "confidence": "low",
       "assigned_domain": "governance_cbt"
+    },
+    {
+      "id": 248,
+      "title": "Stenographer Probationary examination notification under Circulars in EPFO -  Regarding VS/PDUNASS/2025-26/Stenographer Prob. Exam/1/405 dated 03/09/2025",
+      "circular_no": "VS/PDUNASS/2025-26/Stenographer Prob. Exam/1/405",
+      "fy": "2025-2026",
+      "confidence": "low",
+      "assigned_domain": "hr_personnel_cadre"
     },
     {
       "id": 249,
@@ -259,12 +267,12 @@
       "assigned_domain": "training_research"
     },
     {
-      "id": 252,
-      "title": "Allotment of funds for the year 2025-26 towards Welfare Activities - Regarding File",
-      "circular_no": "File No. HRD-II/Staff_Welfare_Fund_(2025-2026)/28",
+      "id": 251,
+      "title": "Circular regarding Orientation Program for newly promoted APFCs on the EPFO website - Regarding स/ं",
+      "circular_no": "स/ं No.v8/13/20/2025-26/PDUNASS /Orientation program for APFCs on Promotion/389",
       "fy": "2025-2026",
       "confidence": "low",
-      "assigned_domain": "finance_accounts_invest"
+      "assigned_domain": "hr_personnel_cadre"
     },
     {
       "id": 256,
@@ -273,6 +281,14 @@
       "fy": "2025-2026",
       "confidence": "none",
       "assigned_domain": "unclassified"
+    },
+    {
+      "id": 270,
+      "title": "Probationary examination notification for Enforcement Officers/Accounts Officers (EO/AO) – Regarding V5/PDUNASS/2024-25/EOAO Prob. Exam/2022 Batch/300 dated 05/08/2025",
+      "circular_no": "V5/PDUNASS/2024-25/EOAO Prob. Exam/2022 Batch/300",
+      "fy": "2025-2026",
+      "confidence": "low",
+      "assigned_domain": "hr_personnel_cadre"
     },
     {
       "id": 276,
@@ -323,14 +339,6 @@
       "assigned_domain": "official_language"
     },
     {
-      "id": 314,
-      "title": "Grant of notional increment on 1st July/1st January to the employees who retired from Central Govt. service on 30th June/31st December respectively – Regarding HRD-OA",
-      "circular_no": "HRD-OA No.571/2021/DKailashNath/NotionalIncrement/1365",
-      "fy": "2025-2026",
-      "confidence": "low",
-      "assigned_domain": "hr_personnel_cadre"
-    },
-    {
       "id": 320,
       "title": "संसदीय राजभाषा समिति द्वारा ‘ग’ क्षेत्र में विज्ञापनों को हिंदी में अनिवार्य रूप से जारी करने तथा प्रिंट एवं इलेक्ट्रॉनिक माध्यम से हिंदी में जारी विज्ञापनों, होर्डिंग एवं बैनर पर व्यय बढ़ने के संबंध में । पत्र संख्या सं.रा.भा.स./मास्टरफाइल/2016/1388 dated 21/05/2025",
       "circular_no": "पत्र संख्या सं.रा.भा.स./मास्टरफाइल/2016/1388",
@@ -376,14 +384,14 @@
       "circular_no": "HRD/29/2022/Cadre-Restructuring/Sanctioned Strength/1342",
       "fy": "2025-2026",
       "confidence": "low",
-      "assigned_domain": "unclassified"
+      "assigned_domain": "it_digital_services"
     },
     {
       "id": 347,
       "title": "Advance under Para 68 B (7) based on Self-Declaration – Regarding WSU/RationalisationOfAdvances/E-48776/2025-26/18 dated 17/04/2025",
       "circular_no": "WSU/RationalisationOfAdvances/E-48776/2025-26/18",
       "fy": "2025-2026",
-      "confidence": "low",
+      "confidence": "none",
       "assigned_domain": "unclassified"
     },
     {
@@ -408,7 +416,7 @@
       "circular_no": "No. Audit/Manual&PolicyMatters/325973/15",
       "fy": "2025-2026",
       "confidence": "low",
-      "assigned_domain": "finance_accounts_invest"
+      "assigned_domain": "compliance_recovery"
     },
     {
       "id": 369,
@@ -417,14 +425,6 @@
       "fy": "2024-2025",
       "confidence": "none",
       "assigned_domain": "unclassified"
-    },
-    {
-      "id": 373,
-      "title": "Revised Estimates for the year 2024-25 towards Welfare Activities – Regarding HRD-II/Staff Welfare Fund (2024-2025)/1316 dated 24/03/2025",
-      "circular_no": "HRD-II/Staff Welfare Fund (2024-2025)/1316",
-      "fy": "2024-2025",
-      "confidence": "low",
-      "assigned_domain": "finance_accounts_invest"
     },
     {
       "id": 379,
@@ -440,7 +440,7 @@
       "circular_no": "No.(E-55963) HRD/99/2022/CCS(Pension)Rules2021/1308",
       "fy": "2024-2025",
       "confidence": "low",
-      "assigned_domain": "governance_cbt"
+      "assigned_domain": "hr_personnel_cadre"
     },
     {
       "id": 384,
@@ -448,7 +448,7 @@
       "circular_no": "A-45011/3/2024-HRM-IV/444",
       "fy": "2024-2025",
       "confidence": "low",
-      "assigned_domain": "unclassified"
+      "assigned_domain": "hr_personnel_cadre"
     },
     {
       "id": 388,
@@ -456,7 +456,7 @@
       "circular_no": "HRD/50/2023/RationalizationofBigOffices/Delhi/1299",
       "fy": "2024-2025",
       "confidence": "low",
-      "assigned_domain": "unclassified"
+      "assigned_domain": "hr_personnel_cadre"
     },
     {
       "id": 403,
@@ -487,7 +487,7 @@
       "title": "Assignment of duties to the Direct Recruits APFC probationers-reg",
       "circular_no": "No. (E-882775) HRD-1/8/2024/Misc.Circulars/1221",
       "fy": "2024-2025",
-      "confidence": "none",
+      "confidence": "low",
       "assigned_domain": "unclassified"
     },
     {
@@ -507,36 +507,12 @@
       "assigned_domain": "hr_personnel_cadre"
     },
     {
-      "id": 434,
-      "title": "Policy for Compassionate Appointment in EPFO, 2024- Regarding HRD-I/67/2024/CompassionateAppointmentPolicy/1217 dated 23/01/2025",
-      "circular_no": "HRD-I/67/2024/CompassionateAppointmentPolicy/1217",
-      "fy": "2024-2025",
-      "confidence": "low",
-      "assigned_domain": "citizen_services_rti"
-    },
-    {
       "id": 444,
       "title": "Conducting of All India Athletic Meet and Indoor Finals 2024-25 at Indore- regarding HRD-II/2024/Sports_Fund/1199 dated 15/01/2025",
       "circular_no": "HRD-II/2024/Sports_Fund/1199",
       "fy": "2024-2025",
       "confidence": "low",
       "assigned_domain": "hr_personnel_cadre"
-    },
-    {
-      "id": 455,
-      "title": "Submission of Annual Immovable Property Return (AIPR) by all officials holding Group ‘A’ & ‘B’ Posts-Regarding AVS-18(1)2020-HRM-IX/30917/1163 dated 23/12/2024",
-      "circular_no": "AVS-18(1)2020-HRM-IX/30917/1163",
-      "fy": "2024-2025",
-      "confidence": "low",
-      "assigned_domain": "hr_personnel_cadre"
-    },
-    {
-      "id": 460,
-      "title": "Web Upload- Revised Instructions for the purchase of laptops/notebooks and similar devices for eligible officers in Regional Offices, District Offices and Special State Offices –revised guidelines.",
-      "circular_no": "No.(E-55917) HRD/98/2022/LaptopEntitlement/1161",
-      "fy": "2024-2025",
-      "confidence": "low",
-      "assigned_domain": "unclassified"
     },
     {
       "id": 464,
@@ -551,8 +527,8 @@
       "title": "Corrigendum to Circular at Sr. No: 168 regarding Amendment in the office order dated 10.09.2024 on Rationalisation of Regional Kolkata, Barrackpore, Howrah and Park Street HRD/52/2023/RationalisationofBigOffices/Kolkata/1159 dated 10/12/2024",
       "circular_no": "HRD/52/2023/RationalisationofBigOffices/Kolkata/1159",
       "fy": "2024-2025",
-      "confidence": "none",
-      "assigned_domain": "unclassified"
+      "confidence": "low",
+      "assigned_domain": "hr_personnel_cadre"
     },
     {
       "id": 471,
@@ -563,17 +539,9 @@
       "assigned_domain": "unclassified"
     },
     {
-      "id": 498,
-      "title": "Instructions regarding verification of Character and Antecedents on appointment in EPFO – Regarding",
-      "circular_no": "No.A-12011/12/2024-EPFO-HQ/RC/328",
-      "fy": "2024-2025",
-      "confidence": "low",
-      "assigned_domain": "hr_personnel_cadre"
-    },
-    {
-      "id": 508,
-      "title": "Grant of notional increment on 1st July/1st January to the employees who retired from Central Govt. service on 30th June/31st December respectively for the purpose of calculating their pensionary benefits",
-      "circular_no": "No.HRD-OAno.571/2021/DKailashnath/Notionalincrement/1131",
+      "id": 483,
+      "title": "Office Order regarding extension of the period of deputation – Shri Lalit, AD (Vig.) HQ, EPFO HR-VII/1/A-5(1)2012/AD(Vig)-Part(1)/8552 dated 25/11/2024",
+      "circular_no": "HR-VII/1/A-5(1)2012/AD(Vig)-Part(1)/8552",
       "fy": "2024-2025",
       "confidence": "low",
       "assigned_domain": "hr_personnel_cadre"
@@ -583,8 +551,8 @@
       "title": "Rationalization of Regional Offices under Benguluru Zone along with opening of two (2) new offices. HO.HRD/50/2023/RationalisationofBigOffices/Bengaluru/1129 dated 25/10/2024",
       "circular_no": "HO.HRD/50/2023/RationalisationofBigOffices/Bengaluru/1129",
       "fy": "2024-2025",
-      "confidence": "none",
-      "assigned_domain": "unclassified"
+      "confidence": "low",
+      "assigned_domain": "hr_personnel_cadre"
     },
     {
       "id": 512,
@@ -593,14 +561,6 @@
       "fy": "2024-2025",
       "confidence": "low",
       "assigned_domain": "admin_procurement_facilities"
-    },
-    {
-      "id": 513,
-      "title": "Selection of Best Zonal Office in the category of Bhavishya Nidhi Awards-2024 HO",
-      "circular_no": "HO No. HRD-II/14(2)2023/FOUNDATION-DAY/AWARDS/1125",
-      "fy": "2024-2025",
-      "confidence": "low",
-      "assigned_domain": "unclassified"
     },
     {
       "id": 514,
@@ -648,23 +608,15 @@
       "circular_no": "No.ASD-III/GIS/Clarification/2022/419",
       "fy": "2024-2025",
       "confidence": "low",
-      "assigned_domain": "unclassified"
+      "assigned_domain": "hr_personnel_cadre"
     },
     {
       "id": 533,
       "title": "Rationalization of Regional Offices of Telangana Zone – Regarding HRD-I/85/2024/RationalisationofOffices/Hyderabad/1106 dated 01/10/2024",
       "circular_no": "HRD-I/85/2024/RationalisationofOffices/Hyderabad/1106",
       "fy": "2024-2025",
-      "confidence": "none",
-      "assigned_domain": "unclassified"
-    },
-    {
-      "id": 534,
-      "title": "Revision of monetary ceiling for purchase/reimbursement of briefcase/official bag/ladies purses",
-      "circular_no": "No.(E-27818)HRD/1(71)2020/Misc./1104",
-      "fy": "2024-2025",
       "confidence": "low",
-      "assigned_domain": "unclassified"
+      "assigned_domain": "hr_personnel_cadre"
     },
     {
       "id": 535,
@@ -679,40 +631,16 @@
       "title": "Office Order regarding Rationalization of Regional Offices of Delhi Zone",
       "circular_no": "No.(E-296412)HRD/50/2023/RationalisationofBigOffices/Delhi/1101",
       "fy": "2024-2025",
-      "confidence": "none",
-      "assigned_domain": "unclassified"
-    },
-    {
-      "id": 542,
-      "title": "Composition of Screening Committee for grant of Non Functional Selection Grade in Private Secretary Cadre",
-      "circular_no": "No.A-45011/97/2024-HRM-III/30",
-      "fy": "2024-2025",
       "confidence": "low",
       "assigned_domain": "hr_personnel_cadre"
-    },
-    {
-      "id": 546,
-      "title": "Allotment of funds  for the year 2024-2025 towards Welfare Activities",
-      "circular_no": "No. HRD-II/Staff_Welfare_Fund_(2024-2025)/1090",
-      "fy": "2024-2025",
-      "confidence": "low",
-      "assigned_domain": "unclassified"
     },
     {
       "id": 552,
       "title": "Office Order regarding Rationalisation of Regional Offices Kolkata, Barrackpore, Howrah and Park Street",
       "circular_no": "No.HRD/52/2023/RationalisationofBigOffices/Kolkata/1087",
       "fy": "2024-2025",
-      "confidence": "none",
-      "assigned_domain": "unclassified"
-    },
-    {
-      "id": 555,
-      "title": "Rationalisation of Regional Office, Chennai North & Chennai South along with Opening of Two new Regional Offices. HO",
-      "circular_no": "HO No. HRD/51/2023/RationalisationofBigOffices/Chennai/1083",
-      "fy": "2024-2025",
       "confidence": "low",
-      "assigned_domain": "unclassified"
+      "assigned_domain": "hr_personnel_cadre"
     },
     {
       "id": 559,
@@ -736,22 +664,14 @@
       "circular_no": "No.A-45012/8/2022-HRM-VIII/1974",
       "fy": "2024-2025",
       "confidence": "low",
-      "assigned_domain": "unclassified"
-    },
-    {
-      "id": 577,
-      "title": "Standard Operating Procedure (SOP) for Transaction-less and Inoperative accounts in EPFO (version 2.0)",
-      "circular_no": "No.WSU/2023/12/”InoperativeAccountsEPF’(300140)/3978",
-      "fy": "2024-2025",
-      "confidence": "low",
-      "assigned_domain": "unclassified"
+      "assigned_domain": "admin_procurement_facilities"
     },
     {
       "id": 595,
       "title": "Proper functioning of PRO-Strengthening of Communication Channels",
       "circular_no": "No.CSD/PRO/2024/3616",
       "fy": "2024-2025",
-      "confidence": "none",
+      "confidence": "low",
       "assigned_domain": "unclassified"
     },
     {
@@ -763,27 +683,11 @@
       "assigned_domain": "unclassified"
     },
     {
-      "id": 603,
-      "title": "Amendment in General Financial Rules, 2017",
-      "circular_no": "No.Fin/IFD/Receipts-misc(36340)/3461",
-      "fy": "2024-2025",
-      "confidence": "low",
-      "assigned_domain": "unclassified"
-    },
-    {
-      "id": 608,
-      "title": "Policy for hiring of retired officers and employees on contract basis in EPFO, 2023",
-      "circular_no": "No.HRD/56/2021/Misc./1062",
-      "fy": "2024-2025",
-      "confidence": "low",
-      "assigned_domain": "citizen_services_rti"
-    },
-    {
       "id": 614,
       "title": "Circular regarding Hotline and Telephone Numbers of all Senior Officers",
       "circular_no": "No.ASD-II/Misc/2024/",
       "fy": "2024-2025",
-      "confidence": "low",
+      "confidence": "none",
       "assigned_domain": "unclassified"
     },
     {
@@ -792,7 +696,7 @@
       "circular_no": "No.HRD-II/03/2023/MISC-Part(1)/1061",
       "fy": "2024-2025",
       "confidence": "low",
-      "assigned_domain": "unclassified"
+      "assigned_domain": "citizen_services_rti"
     },
     {
       "id": 639,
@@ -801,6 +705,102 @@
       "fy": "2024-2025",
       "confidence": "low",
       "assigned_domain": "official_language"
+    },
+    {
+      "id": 640,
+      "title": "Modification in Table D under EPS’95 for the purpose of calculation of withdrawal benefit in terms of para 14 of the scheme",
+      "circular_no": "No.e-37633/1920",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "official_language"
+    },
+    {
+      "id": 642,
+      "title": "Discontinuing of Deductions under GIS HO",
+      "circular_no": "HO No. HRD-II/49/2024/GIS-Matters/1047",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "unclassified"
+    },
+    {
+      "id": 651,
+      "title": "International Yoga Day Celebrations on 21.06.2024",
+      "circular_no": "No.A-45013/7/2021-HRM-VIII/1044",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "hr_personnel_cadre"
+    },
+    {
+      "id": 655,
+      "title": "FINANCIAL MANAGEMENT DOUBLE ENTRY SYSTEM AND AUTOMATED BALANCE SHEETS\" scheduled to be held from 24TH – 28THJUNE, 2024 at PDNASS",
+      "circular_no": "No. 13/19/2024-25/PDNASS/FMDESABS/123",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "training_research"
+    },
+    {
+      "id": 657,
+      "title": "Discontinuation of Covid-19 Advances under Para 68L(3) HO",
+      "circular_no": "HO No. WSU/2020/COVID-19/AgendaItem/1701",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "unclassified"
+    },
+    {
+      "id": 668,
+      "title": "Office Order regarding Acceptance of resignation from the services of EPFO in respect of Sh. Anand Manish, Regional P.F. Commissioner-I, Zonal Office (Delhi & Uttarakhand, Jammu)",
+      "circular_no": "No.HRM-II/A-10)15)2013/324",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "hr_personnel_cadre"
+    },
+    {
+      "id": 671,
+      "title": "Removal of mandatory uploading of the image of cheque leaf/attested bank passbook for certain eligible cases",
+      "circular_no": "No.WSU/E-49885/1333",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "unclassified"
+    },
+    {
+      "id": 673,
+      "title": "Additional charge to RPFC-II/APFC in respect of vacant District Offices",
+      "circular_no": "No.HRD-1/8/2024/Misc.-Circulars/1031",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "hr_personnel_cadre"
+    },
+    {
+      "id": 674,
+      "title": "Additional charge to Accounts Officers in the absence of sufficient number of APFCs in the Office",
+      "circular_no": "No.HRD-1/8/2024/Misc.-Circulars/1030",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "hr_personnel_cadre"
+    },
+    {
+      "id": 675,
+      "title": "Training Programme on “Disciplinary Proceedings & Vigilance Administration and Reservation” from 03rd to 07th June 2024 at PDNASS",
+      "circular_no": "No.13/15/2024-25/PDNASS/DP&VA/93",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "hr_personnel_cadre"
+    },
+    {
+      "id": 682,
+      "title": "Creation of Central Creative Pool",
+      "circular_no": "No.46759/C&PR/2022/03/Creative-Talent/5838",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "unclassified"
+    },
+    {
+      "id": 683,
+      "title": "संघ की राजभाषा नीति के अनुपालन के लिए जंiच बिन्दु जारी करने के संबंध में सं: हि. अनु./संग़ठन/4(1) जंiच बिन्दु/2024-25/925 dated 15/05/2024",
+      "circular_no": "सं: हि. अनु./संग़ठन/4(1) जंiच बिन्दु/2024-25/925",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "compliance_recovery"
     }
   ]
 }

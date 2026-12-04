@@ -1740,7 +1740,7 @@
             if (loadedOcrYears.has(year)) return;
             if (ocrYearPromises[year]) return ocrYearPromises[year];
 
-            ocrYearPromises[year] = fetch(`data/index-${encodeURIComponent(year)}.json`)
+            ocrYearPromises[year] = fetch(`data/index-${encodeURIComponent(year)}.json?v=${searchManifest.build_id || searchManifest.version}`)
                 .then(response => {
                     if (!response.ok) throw new Error(`Unable to load reproduced text for ${year}`);
                     return response.json();
@@ -1760,8 +1760,8 @@
         async function loadAllData() {
             try {
                 const [manifestResponse, catalogResponse] = await Promise.all([
-                    fetch('data/search/manifest.json'),
-                    fetch('data/search/catalog.json'),
+                    fetch('data/search/manifest.json', { cache: 'no-cache' }),
+                    fetch('data/search/catalog.json', { cache: 'no-cache' }),
                 ]);
                 if (!manifestResponse.ok || !catalogResponse.ok) {
                     throw new Error('Static search assets are missing; run python fetch.py --action search');
@@ -1769,7 +1769,7 @@
 
                 searchManifest = await manifestResponse.json();
                 const catalog = await catalogResponse.json();
-                if (catalog.version !== searchManifest.version) {
+                if (catalog.version !== searchManifest.version || catalog.build_id !== searchManifest.build_id) {
                     throw new Error('Static search assets are out of sync');
                 }
 
@@ -2102,7 +2102,7 @@
             if (postingBucketPromises[bucket]) return postingBucketPromises[bucket];
             if (!searchManifest?.buckets?.includes(bucket)) return {};
 
-            postingBucketPromises[bucket] = fetch(`data/search/postings-${bucket}.json`)
+            postingBucketPromises[bucket] = fetch(`data/search/postings-${bucket}.json?v=${searchManifest.build_id || searchManifest.version}`)
                 .then(response => {
                     if (!response.ok) throw new Error(`Unable to load search bucket ${bucket}`);
                     return response.json();
@@ -2781,5 +2781,6 @@
 
         document.addEventListener('DOMContentLoaded', loadAllData);
     </script>
+    <script src="source-status.js"></script>
 </body>
 </html>

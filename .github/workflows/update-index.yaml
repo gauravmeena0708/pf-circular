@@ -1,5 +1,9 @@
 name: Update EPF Circulars Search Index
 
+concurrency:
+  group: epfo-data
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -39,17 +43,16 @@ jobs:
         run: pip install requests beautifulsoup4 pymupdf pytesseract Pillow # All dependencies for --action index
 
       - name: Update reproduced text and rebuild static search assets
+        id: refresh
+        continue-on-error: true
         run: python ./fetch.py --action index
-
-      - name: Rebuild topic explorer assets
-        run: python ./fetch.py --action topics
 
       - name: Commit and push reproduced text and search assets
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git pull --ff-only
-          git add data/index-*.json data/search/ data/topics/
+          git add data/
           if git diff --staged --quiet; then
             echo "No reproduced text or search asset changes."
           else
@@ -57,3 +60,8 @@ jobs:
             git push
             echo "Updated data committed and pushed."
           fi
+
+
+      - name: Report incomplete source job
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1

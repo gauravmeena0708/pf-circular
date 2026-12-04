@@ -1,4 +1,8 @@
 import io
+import hashlib
+import requests
+from source import SourceMonitor, SourceUnavailable, has_circulars, write_json
+
 import html
 import re
 import time
@@ -7,7 +11,6 @@ from collections import defaultdict
 SCRAPE_DEPENDENCIES_AVAILABLE = True
 try:
     from bs4 import BeautifulSoup as bs, NavigableString
-    import requests
     from urllib.parse import urljoin
 except ImportError as e:
     SCRAPE_DEPENDENCIES_AVAILABLE = False
@@ -20,9 +23,17 @@ try:
 except ImportError as e:
     OCR_DEPENDENCIES_AVAILABLE = False
     print(f"Warning: OCR dependencies not fully available ({e}).")
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import os
 import argparse # For command-line arguments
+
+source_monitor = None
+
+def source_request(method, url, **options):
+    if source_monitor is not None:
+        return source_monitor.request(method, url, **options)
+    return getattr(requests, method)(url, **options)
+
 
 # --- Configuration ---
 # Use the common Windows install location when present. Linux/macOS and other
@@ -84,20 +95,17 @@ def load_json_file(filepath):
             with open(filepath, 'r', encoding='utf-8-sig') as f:
                 return json.load(f)
         except json.JSONDecodeError as e:
-            print(f"Warning: Could not decode JSON from {filepath} ({e}). Starting fresh.")
-            return {}
+            raise ValueError(f"Invalid JSON in {filepath}") from e
     return {}
 
 def save_json_file(data, filepath):
     """Saves data to a JSON file."""
-    with open(filepath, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=4)
+    write_json(data, filepath, indent=4)
     print(f"Data saved to {filepath}")
 
 def save_compact_json_file(data, filepath):
     """Saves generated web assets without indentation to reduce transfer size."""
-    with open(filepath, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+    write_json(data, filepath, separators=(',', ':'))
     print(f"Search asset saved to {filepath}")
 
 def tokenize_for_search(value):
@@ -159,7 +167,7 @@ def extract_pdf_text_from_url(pdf_url, max_pages=2, retries=3):
         try:
             time.sleep(0.3)  # Rate limiting delay
             print(f"    Downloading PDF (attempt {attempt+1}/{retries}): {pdf_url}")
-            pdf_response = requests.get(pdf_url, headers=HEADERS, timeout=35)
+            pdf_response = source_request("get", pdf_url, headers=HEADERS, timeout=35)
             pdf_response.raise_for_status()
             pdf_bytes = pdf_response.content
             break
@@ -242,6 +250,8 @@ def extract_pdf_text_from_url(pdf_url, max_pages=2, retries=3):
             "indexed_at": datetime.now(timezone.utc).isoformat()
         }
 
+    except SourceUnavailable:
+        raise
     except requests.exceptions.RequestException as e:
         print(f"    Error downloading PDF {pdf_url}: {e}")
         return None
@@ -260,8 +270,10 @@ def fetch_circular_metadata():
         print(f"  Requesting URL: {current_page_url}")
 
         try:
-            r = requests.get(current_page_url, headers=HEADERS, timeout=20)
+            r = source_request("get", current_page_url, headers=HEADERS, timeout=20)
             r.raise_for_status()
+            if not has_circulars(r.text):
+                raise ValueError(f'No valid circular table for {q_param}')
             soup = bs(r.text, 'html.parser')
             print(f"  Status Code: {r.status_code} for {q_param}")
 
@@ -348,10 +360,12 @@ def fetch_circular_metadata():
                 parsed_circulars_data.append(circular_data)
             print(f"  Successfully processed {q_param}")
 
-        except requests.exceptions.RequestException as e:
-            print(f"  Error fetching {q_param}: {e}")
+        except SourceUnavailable:
+            raise
         except Exception as e:
-            print(f"  An error occurred during parsing for {q_param}: {e}")
+            if source_monitor:
+                source_monitor.unavailable(f"Metadata refresh interrupted for {q_param}.")
+            raise RuntimeError(f"Metadata refresh interrupted for {q_param}") from e
 
     if parsed_circulars_data:
         import os
@@ -369,10 +383,17 @@ def fetch_circular_metadata():
             sorted_years.remove('Unknown')
             sorted_years.append('Unknown')
         metadata = {'years': sorted_years}
-        save_json_file(metadata, 'data/metadata.json')
-        
+        merged_years = {}
         for year, data in years.items():
+            path = f'data/circulars-{year}.json'
+            previous = {circular_dedupe_key(row): row for row in load_json_file(path) or []}
+            data = [dict(previous.get(circular_dedupe_key(row), {}), **row) for row in data]
+            merged_years[year] = data
+        for year, data in merged_years.items():
             save_json_file(data, f'data/circulars-{year}.json')
+        save_json_file(metadata, 'data/metadata.json')
+        if source_monitor:
+            source_monitor.metadata_refreshed()
     else:
         print("No circular metadata was extracted.")
     print("Finished fetching circular metadata.")
@@ -414,21 +435,38 @@ def update_pdf_index(max_urls=50):
             if not pdf_url:
                 continue
 
-            if pdf_url in indexed_data:
-                continue  # Skip if already indexed
+            previous = indexed_data.get(pdf_url, {})
+            text = previous.get('ocr_content', '') or ''
+            if text.strip() and not text.startswith('OCR_ERROR') and previous.get('method') != 'failed':
+                continue
+            retry_at = previous.get('retry_after')
+            if retry_at and datetime.fromisoformat(retry_at) > datetime.now(timezone.utc):
+                continue
 
             print(f"  Processing new URL for indexing: {pdf_url.split('/')[-1]} (S.No {circular_entry.get('serial_no', 'N/A')})")
-            result = extract_pdf_text_from_url(pdf_url, max_pages=2)
+            try:
+                result = extract_pdf_text_from_url(pdf_url, max_pages=2)
+            except SourceUnavailable:
+                if year_updated:
+                    save_json_file(indexed_data, index_file)
+                raise
             processed_urls_in_this_run += 1
 
-            if result is not None:
+            text = (result or {}).get('ocr_content', '') or ''
+            if result and text.strip() and not text.startswith('OCR_ERROR') and result.get('method') != 'failed':
                 indexed_data[pdf_url] = result
-                if not result.get("ocr_content", "").startswith("OCR_ERROR"):
-                    newly_indexed_count += 1
-                year_updated = True
-                print(f"    Added to index. Total newly indexed in this run: {newly_indexed_count}")
+                newly_indexed_count += 1
             else:
-                print(f"    Extraction returned None. Skipping for now: {pdf_url.split('/')[-1]}")
+                attempts = previous.get('attempts', 0) + 1
+                delay = timedelta(days=min(2 ** min(attempts - 1, 5), 30))
+                indexed_data[pdf_url] = {
+                    **previous,
+                    'method': 'failed',
+                    'attempts': attempts,
+                    'retry_after': (datetime.now(timezone.utc) + delay).isoformat(),
+                }
+                print(f"    Extraction failed. Retry scheduled for {indexed_data[pdf_url]['retry_after']}.")
+            year_updated = True
 
         if year_updated:
             save_json_file(indexed_data, index_file)
@@ -480,11 +518,13 @@ def check_pdf_link(url, timeout=15):
     HEAD requests.
     """
     try:
-        response = requests.head(url, headers=HEADERS, timeout=timeout, allow_redirects=True)
+        response = source_request("head", url, headers=HEADERS, timeout=timeout, allow_redirects=True)
         if response.status_code == 405:
-            response = requests.get(url, headers=HEADERS, timeout=timeout, stream=True)
+            response = source_request("get", url, headers=HEADERS, timeout=timeout, stream=True)
             response.close()
         return classify_link_status(response.status_code), response.status_code
+    except SourceUnavailable:
+        raise
     except Exception:
         return 'unknown', None
 
@@ -536,7 +576,13 @@ def check_dead_links(max_links=MAX_LINKS_TO_CHECK_PER_RUN):
 
     checked_count = 0
     for url in batch:
-        status, http_status = check_pdf_link(url)
+        try:
+            status, http_status = check_pdf_link(url)
+        except SourceUnavailable:
+            save_compact_json_file(health, LINK_HEALTH_FILE)
+            raise
+        if status == "unknown":
+            continue
         health[url] = {
             'status': status,
             'http_status': http_status,
@@ -604,7 +650,7 @@ def build_static_search_index():
 
             ocr_record = indexed_data.get(ocr_link, {}) if ocr_link else {}
             ocr_content = ocr_record.get('ocr_content', '') or ''
-            if ocr_content.startswith('OCR_ERROR:'):
+            if not ocr_content.strip() or ocr_content.startswith('OCR_ERROR:') or ocr_record.get('method') == 'failed':
                 ocr_content = ''
                 ocr_link = None
             # Guard the comparisons: without this, a missing OCR link and a
@@ -657,8 +703,13 @@ def build_static_search_index():
         bucket_contents[posting_bucket(token)][token] = postings[token]
 
     buckets = sorted(bucket_contents)
+    digest = hashlib.sha256(json.dumps(documents, ensure_ascii=False).encode('utf-8'))
+    for token in sorted(postings):
+        digest.update(json.dumps([token, postings[token]], ensure_ascii=False).encode('utf-8'))
+    build_id = digest.hexdigest()
     manifest = {
         'version': SEARCH_INDEX_VERSION,
+        'build_id': build_id,
         'years': years,
         'document_count': len(documents),
         'documents_with_text': documents_with_text,
@@ -666,10 +717,10 @@ def build_static_search_index():
     }
     catalog = {
         'version': SEARCH_INDEX_VERSION,
+        'build_id': build_id,
         'documents': documents,
     }
 
-    save_compact_json_file(manifest, os.path.join(output_directory, 'manifest.json'))
     save_compact_json_file(catalog, os.path.join(output_directory, 'catalog.json'))
     for bucket in buckets:
         save_compact_json_file(
@@ -685,6 +736,10 @@ def build_static_search_index():
         f"Built static search index for {len(documents)} documents "
         f"({documents_with_text} with reproduced text, {len(buckets)} buckets)."
     )
+
+    from classify import run_classification
+    run_classification()
+    save_compact_json_file(manifest, os.path.join(output_directory, 'manifest.json'))
 
 
 # --- Main Execution ---
@@ -710,20 +765,33 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
 
-    if args.action == 'fetch' or args.action == 'all':
-        fetch_circular_metadata()
+    try:
+        if args.action in {'fetch', 'index', 'checklinks', 'all'}:
+            if args.action in {'fetch', 'all'} and not SCRAPE_DEPENDENCIES_AVAILABLE:
+                raise RuntimeError('Install beautifulsoup4 before fetching metadata.')
+            if args.action in {'index', 'all'} and not OCR_DEPENDENCIES_AVAILABLE:
+                raise RuntimeError('Install the OCR dependencies from requirements.txt before indexing.')
+            source_monitor = SourceMonitor(HEADERS)
+            source_monitor.prepare(YEAR_PARAMS[0])
 
-    if args.action == 'index' or args.action == 'all':
-        update_pdf_index(max_urls=args.max_urls)
+        if args.action == 'fetch' or args.action == 'all':
+            fetch_circular_metadata()
 
-    if args.action == 'checklinks':
-        check_dead_links(max_links=args.max_links)
+        if args.action == 'index' or args.action == 'all':
+            update_pdf_index(max_urls=args.max_urls)
 
-    if args.action in {'fetch', 'index', 'search', 'all'}:
-        build_static_search_index()
+        if args.action == 'checklinks':
+            check_dead_links(max_links=args.max_links)
 
-    if args.action in {'topics', 'all'}:
-        from classify import run_classification
-        run_classification()
+        if args.action in {'fetch', 'index', 'search', 'all'}:
+            build_static_search_index()
 
-    print("\nScript finished.")
+        if args.action == 'topics':
+            from classify import run_classification
+            run_classification()
+
+        print("\nScript finished.")
+
+    except SourceUnavailable as error:
+        print(f"Archive refresh paused: {error}")
+        raise SystemExit(75)

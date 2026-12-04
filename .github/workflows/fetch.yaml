@@ -1,12 +1,16 @@
 name: Fetch EPF India circulars
 
+concurrency:
+  group: epfo-data
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 on:
   workflow_dispatch: # Allows manual triggering
   schedule:
-   - cron: '0 4 * * 1' # Example: Runs every Monday at 4 AM UTC (after metadata fetch)
+   - cron: '0 4 * * *' # Daily source recovery check and metadata refresh
 
 jobs:
   fetch_data:
@@ -24,17 +28,16 @@ jobs:
         run: pip install requests beautifulsoup4
 
       - name: Fetch metadata and rebuild static search assets
+        id: refresh
+        continue-on-error: true
         run: python ./fetch.py --action fetch
-
-      - name: Rebuild topic explorer assets
-        run: python ./fetch.py --action topics
 
       - name: Commit and push if changed
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git pull --ff-only
-          git add data/metadata.json data/circulars-*.json data/search/ data/topics/
+          git add data/
           # Commit only if there are changes
           if git diff --staged --quiet; then
             echo "No changes to commit."
@@ -42,3 +45,8 @@ jobs:
             git commit -m "Update EPFO circular metadata and search assets"
             git push
           fi
+
+
+      - name: Report incomplete source job
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1
