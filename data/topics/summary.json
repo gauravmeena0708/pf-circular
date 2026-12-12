@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "build_id": "eddd04bc24a795034b88ecf4bfa1e1c4d051f9356785b6c2b21c6aa68e158434",
+  "build_id": "537f2156a498f2ad2653ff11b4e18c6ce243ca5a6151ec698132f3340fe7b5cb",
   "total_documents": 9511,
   "tiers": {
     "policy": 3705,
@@ -8,8 +8,8 @@
   },
   "fy_tiers": {
     "2009-2010": {
-      "policy": 116,
-      "admin": 140
+      "policy": 115,
+      "admin": 141
     },
     "2010-2011": {
       "admin": 333,
@@ -36,8 +36,8 @@
       "policy": 355
     },
     "2016-2017": {
-      "policy": 296,
-      "admin": 411
+      "policy": 298,
+      "admin": 409
     },
     "2017-2018": {
       "admin": 424,
@@ -60,8 +60,8 @@
       "policy": 102
     },
     "2022-2023": {
-      "admin": 256,
-      "policy": 152
+      "admin": 258,
+      "policy": 150
     },
     "2023-2024": {
       "policy": 152,
@@ -80,8 +80,8 @@
       "admin": 54
     },
     "Unknown": {
-      "policy": 108,
-      "admin": 124
+      "policy": 109,
+      "admin": 123
     }
   },
   "divisions": {
@@ -470,18 +470,18 @@
   },
   "division_domains": {
     "IS": {
-      "it_digital_services": 201,
+      "it_digital_services": 202,
       "admin_procurement_facilities": 18,
       "compliance_recovery": 18,
       "governance_cbt": 9,
-      "pension_eps": 16,
+      "pension_eps": 17,
       "citizen_services_rti": 19,
       "finance_accounts_invest": 46,
       "training_research": 32,
-      "hr_personnel_cadre": 44,
+      "hr_personnel_cadre": 43,
       "exempted_establishments": 8,
       "unclassified": 99,
-      "social_security_schemes": 3
+      "social_security_schemes": 2
     },
     "Compliance": {
       "compliance_recovery": 263,
@@ -500,30 +500,30 @@
       "official_language": 7
     },
     "Legal": {
-      "legal_litigation": 33,
+      "legal_litigation": 34,
       "citizen_services_rti": 2,
       "compliance_recovery": 9,
       "training_research": 1,
-      "hr_personnel_cadre": 5,
+      "hr_personnel_cadre": 4,
       "unclassified": 14,
       "it_digital_services": 1,
       "pension_eps": 2,
       "governance_cbt": 2
     },
     "HRM": {
-      "hr_personnel_cadre": 2178,
-      "finance_accounts_invest": 72,
-      "pension_eps": 132,
-      "citizen_services_rti": 349,
-      "compliance_recovery": 67,
+      "hr_personnel_cadre": 2185,
+      "finance_accounts_invest": 71,
+      "pension_eps": 133,
+      "citizen_services_rti": 347,
+      "compliance_recovery": 68,
       "social_security_schemes": 54,
-      "admin_procurement_facilities": 112,
+      "admin_procurement_facilities": 117,
       "it_digital_services": 42,
       "governance_cbt": 61,
       "legal_litigation": 82,
-      "unclassified": 566,
-      "training_research": 107,
-      "exempted_establishments": 5,
+      "unclassified": 557,
+      "training_research": 106,
+      "exempted_establishments": 4,
       "official_language": 44
     },
     "Rajbhasha": {
@@ -644,9 +644,9 @@
     },
     "CSD": {
       "citizen_services_rti": 146,
-      "unclassified": 26,
+      "unclassified": 25,
       "it_digital_services": 11,
-      "hr_personnel_cadre": 2,
+      "hr_personnel_cadre": 3,
       "pension_eps": 3,
       "social_security_schemes": 3,
       "admin_procurement_facilities": 2,
@@ -705,11 +705,10 @@
     },
     "PFD": {
       "admin_procurement_facilities": 109,
-      "compliance_recovery": 4,
+      "compliance_recovery": 5,
       "finance_accounts_invest": 12,
       "unclassified": 23,
       "official_language": 11,
-      "training_research": 1,
       "citizen_services_rti": 2,
       "hr_personnel_cadre": 1
     },
@@ -1166,89 +1165,89 @@
     "pension_eps": {
       "name": "Pension & EPS-95",
       "color": "#059669",
-      "total": 406,
+      "total": 408,
       "subtopics": {
-        "ppo_and_processing": 215,
+        "ppo_and_processing": 216,
         "digital_life_certificate": 45,
-        "general_pension": 129,
+        "general_pension": 130,
         "higher_pension": 17
       }
     },
     "compliance_recovery": {
       "name": "Compliance & Recovery",
       "color": "#dc2626",
-      "total": 540,
+      "total": 542,
       "subtopics": {
-        "7a_and_quasi_judicial": 124,
-        "coverage_and_inspection": 297,
+        "7a_and_quasi_judicial": 125,
+        "coverage_and_inspection": 298,
         "recovery_and_defaulters": 119
       }
     },
     "exempted_establishments": {
       "name": "Exempted Establishments",
       "color": "#d97706",
-      "total": 157,
+      "total": 156,
       "subtopics": {
-        "trust_compliance_audit": 154,
+        "trust_compliance_audit": 153,
         "surrender_and_cancellation": 3
       }
     },
     "finance_accounts_invest": {
       "name": "Finance, Accounts & Investment",
       "color": "#2563eb",
-      "total": 485,
+      "total": 484,
       "subtopics": {
         "budget_accounts_audit": 260,
         "interest_rate": 87,
-        "investment_and_portfolio": 138
+        "investment_and_portfolio": 137
       }
     },
     "it_digital_services": {
       "name": "IT, UAN & Digital Services",
       "color": "#7c3aed",
-      "total": 400,
+      "total": 401,
       "subtopics": {
-        "eoffice_and_software": 183,
+        "eoffice_and_software": 184,
         "uan_and_kyc": 217
       }
     },
     "hr_personnel_cadre": {
       "name": "HR, Personnel & Cadre",
       "color": "#4f46e5",
-      "total": 2642,
+      "total": 2648,
       "subtopics": {
-        "promotions_seniority_dpc": 932,
-        "recruitment_exams": 386,
+        "promotions_seniority_dpc": 934,
+        "recruitment_exams": 390,
         "apar_sparrow": 138,
-        "transfers_and_postings": 395,
-        "vigilance_and_discipline": 442,
+        "transfers_and_postings": 398,
+        "vigilance_and_discipline": 439,
         "benefits_allowances_leave": 349
       }
     },
     "legal_litigation": {
       "name": "Legal & Court Matters",
       "color": "#0284c7",
-      "total": 219,
+      "total": 220,
       "subtopics": {
-        "court_cases_and_orders": 204,
+        "court_cases_and_orders": 205,
         "advocates_and_panels": 15
       }
     },
     "citizen_services_rti": {
       "name": "Citizen Care & RTI",
       "color": "#ea580c",
-      "total": 941,
+      "total": 939,
       "subtopics": {
         "rti_act": 760,
-        "grievances_epfigms": 181
+        "grievances_epfigms": 179
       }
     },
     "training_research": {
       "name": "Training & Academics",
       "color": "#0891b2",
-      "total": 1064,
+      "total": 1062,
       "subtopics": {
-        "pdunass_natrss": 1064
+        "pdunass_natrss": 1062
       }
     },
     "official_language": {
@@ -1262,20 +1261,20 @@
     "admin_procurement_facilities": {
       "name": "Administration & Procurement",
       "color": "#64748b",
-      "total": 329,
+      "total": 334,
       "subtopics": {
         "procurement_and_tenders": 116,
-        "buildings_and_premises": 171,
-        "vehicles_and_transport": 42
+        "buildings_and_premises": 173,
+        "vehicles_and_transport": 45
       }
     },
     "social_security_schemes": {
       "name": "Schemes & Campaigns",
       "color": "#0d9488",
-      "total": 199,
+      "total": 198,
       "subtopics": {
         "international_workers_ssa": 85,
-        "special_schemes_campaigns": 114
+        "special_schemes_campaigns": 113
       }
     },
     "governance_cbt": {
@@ -1289,9 +1288,9 @@
     "unclassified": {
       "name": "Other / Unclassified",
       "color": "#94a3b8",
-      "total": 1447,
+      "total": 1437,
       "subtopics": {
-        "general": 1447
+        "general": 1437
       }
     }
   },
@@ -1344,15 +1343,15 @@
       "exempted_establishments": 10,
       "finance_accounts_invest": 20,
       "it_digital_services": 6,
-      "hr_personnel_cadre": 77,
+      "hr_personnel_cadre": 79,
       "legal_litigation": 6,
       "citizen_services_rti": 22,
       "training_research": 17,
       "official_language": 2,
       "admin_procurement_facilities": 7,
       "social_security_schemes": 4,
-      "governance_cbt": 11,
-      "unclassified": 39
+      "governance_cbt": 10,
+      "unclassified": 38
     },
     "2010-2011": {
       "pension_eps": 9,
@@ -1360,7 +1359,7 @@
       "exempted_establishments": 15,
       "finance_accounts_invest": 25,
       "it_digital_services": 23,
-      "hr_personnel_cadre": 92,
+      "hr_personnel_cadre": 93,
       "legal_litigation": 9,
       "citizen_services_rti": 71,
       "training_research": 57,
@@ -1368,7 +1367,7 @@
       "admin_procurement_facilities": 23,
       "social_security_schemes": 11,
       "governance_cbt": 21,
-      "unclassified": 153
+      "unclassified": 152
     },
     "2011-2012": {
       "pension_eps": 26,
@@ -1376,15 +1375,15 @@
       "exempted_establishments": 9,
       "finance_accounts_invest": 29,
       "it_digital_services": 16,
-      "hr_personnel_cadre": 121,
+      "hr_personnel_cadre": 119,
       "legal_litigation": 17,
       "citizen_services_rti": 69,
-      "training_research": 89,
+      "training_research": 90,
       "official_language": 31,
       "admin_procurement_facilities": 17,
       "social_security_schemes": 22,
       "governance_cbt": 43,
-      "unclassified": 129
+      "unclassified": 130
     },
     "2012-2013": {
       "pension_eps": 30,
@@ -1392,15 +1391,15 @@
       "exempted_establishments": 5,
       "finance_accounts_invest": 25,
       "it_digital_services": 21,
-      "hr_personnel_cadre": 164,
+      "hr_personnel_cadre": 167,
       "legal_litigation": 15,
       "citizen_services_rti": 33,
-      "training_research": 136,
+      "training_research": 137,
       "official_language": 16,
-      "admin_procurement_facilities": 12,
+      "admin_procurement_facilities": 13,
       "social_security_schemes": 12,
       "governance_cbt": 40,
-      "unclassified": 130
+      "unclassified": 125
     },
     "2013-2014": {
       "pension_eps": 44,
@@ -1408,31 +1407,31 @@
       "exempted_establishments": 10,
       "finance_accounts_invest": 51,
       "it_digital_services": 34,
-      "hr_personnel_cadre": 237,
+      "hr_personnel_cadre": 238,
       "legal_litigation": 23,
       "citizen_services_rti": 41,
       "training_research": 141,
       "official_language": 33,
-      "admin_procurement_facilities": 10,
+      "admin_procurement_facilities": 11,
       "social_security_schemes": 12,
       "governance_cbt": 31,
-      "unclassified": 135
+      "unclassified": 133
     },
     "2014-2015": {
       "pension_eps": 52,
-      "compliance_recovery": 67,
+      "compliance_recovery": 68,
       "exempted_establishments": 18,
-      "finance_accounts_invest": 62,
+      "finance_accounts_invest": 61,
       "it_digital_services": 44,
       "hr_personnel_cadre": 173,
       "legal_litigation": 29,
       "citizen_services_rti": 75,
-      "training_research": 106,
+      "training_research": 105,
       "official_language": 22,
-      "admin_procurement_facilities": 31,
+      "admin_procurement_facilities": 33,
       "social_security_schemes": 22,
       "governance_cbt": 31,
-      "unclassified": 127
+      "unclassified": 126
     },
     "2015-2016": {
       "pension_eps": 19,
@@ -1440,7 +1439,7 @@
       "exempted_establishments": 12,
       "finance_accounts_invest": 55,
       "it_digital_services": 55,
-      "hr_personnel_cadre": 190,
+      "hr_personnel_cadre": 191,
       "legal_litigation": 33,
       "citizen_services_rti": 76,
       "training_research": 85,
@@ -1448,37 +1447,37 @@
       "admin_procurement_facilities": 20,
       "social_security_schemes": 15,
       "governance_cbt": 29,
-      "unclassified": 113
+      "unclassified": 112
     },
     "2016-2017": {
       "pension_eps": 48,
-      "compliance_recovery": 44,
+      "compliance_recovery": 45,
       "exempted_establishments": 17,
       "finance_accounts_invest": 38,
-      "it_digital_services": 39,
+      "it_digital_services": 40,
       "hr_personnel_cadre": 213,
       "legal_litigation": 18,
       "citizen_services_rti": 56,
-      "training_research": 65,
+      "training_research": 62,
       "official_language": 13,
-      "admin_procurement_facilities": 34,
+      "admin_procurement_facilities": 35,
       "social_security_schemes": 8,
       "governance_cbt": 30,
       "unclassified": 84
     },
     "2017-2018": {
-      "pension_eps": 40,
+      "pension_eps": 41,
       "compliance_recovery": 46,
       "exempted_establishments": 13,
       "finance_accounts_invest": 41,
       "it_digital_services": 30,
       "hr_personnel_cadre": 194,
-      "legal_litigation": 21,
+      "legal_litigation": 22,
       "citizen_services_rti": 81,
       "training_research": 65,
       "official_language": 29,
-      "admin_procurement_facilities": 40,
-      "social_security_schemes": 23,
+      "admin_procurement_facilities": 39,
+      "social_security_schemes": 22,
       "governance_cbt": 22,
       "unclassified": 97
     },
@@ -1488,7 +1487,7 @@
       "exempted_establishments": 11,
       "finance_accounts_invest": 22,
       "it_digital_services": 21,
-      "hr_personnel_cadre": 152,
+      "hr_personnel_cadre": 153,
       "legal_litigation": 8,
       "citizen_services_rti": 143,
       "training_research": 61,
@@ -1496,7 +1495,7 @@
       "admin_procurement_facilities": 25,
       "social_security_schemes": 9,
       "governance_cbt": 18,
-      "unclassified": 97
+      "unclassified": 96
     },
     "2019-2020": {
       "pension_eps": 18,
@@ -1531,35 +1530,35 @@
       "unclassified": 74
     },
     "2021-2022": {
-      "pension_eps": 13,
+      "pension_eps": 14,
       "compliance_recovery": 15,
       "exempted_establishments": 2,
       "finance_accounts_invest": 12,
-      "it_digital_services": 10,
+      "it_digital_services": 9,
       "hr_personnel_cadre": 123,
       "legal_litigation": 3,
       "citizen_services_rti": 26,
       "training_research": 1,
       "official_language": 15,
-      "admin_procurement_facilities": 11,
+      "admin_procurement_facilities": 10,
       "social_security_schemes": 10,
       "governance_cbt": 15,
-      "unclassified": 43
+      "unclassified": 44
     },
     "2022-2023": {
       "pension_eps": 12,
       "compliance_recovery": 23,
-      "exempted_establishments": 4,
+      "exempted_establishments": 3,
       "finance_accounts_invest": 13,
       "it_digital_services": 17,
-      "hr_personnel_cadre": 132,
+      "hr_personnel_cadre": 134,
       "legal_litigation": 4,
-      "citizen_services_rti": 63,
+      "citizen_services_rti": 61,
       "training_research": 59,
       "official_language": 13,
       "admin_procurement_facilities": 14,
       "social_security_schemes": 12,
-      "governance_cbt": 6,
+      "governance_cbt": 7,
       "unclassified": 36
     },
     "2023-2024": {
@@ -1568,12 +1567,12 @@
       "exempted_establishments": 5,
       "finance_accounts_invest": 7,
       "it_digital_services": 10,
-      "hr_personnel_cadre": 108,
+      "hr_personnel_cadre": 107,
       "legal_litigation": 2,
       "citizen_services_rti": 80,
       "training_research": 73,
       "official_language": 13,
-      "admin_procurement_facilities": 11,
+      "admin_procurement_facilities": 12,
       "social_security_schemes": 7,
       "governance_cbt": 6,
       "unclassified": 34
@@ -1630,13 +1629,13 @@
       "compliance_recovery": 10,
       "exempted_establishments": 7,
       "finance_accounts_invest": 29,
-      "it_digital_services": 6,
-      "hr_personnel_cadre": 48,
+      "it_digital_services": 7,
+      "hr_personnel_cadre": 46,
       "legal_litigation": 5,
       "citizen_services_rti": 9,
       "training_research": 8,
       "official_language": 3,
-      "admin_procurement_facilities": 3,
+      "admin_procurement_facilities": 4,
       "social_security_schemes": 3,
       "governance_cbt": 14,
       "unclassified": 62
@@ -1665,9 +1664,9 @@
         "eoffice_and_software": 6
       },
       "hr_personnel_cadre": {
-        "transfers_and_postings": 8,
+        "transfers_and_postings": 9,
         "benefits_allowances_leave": 11,
-        "promotions_seniority_dpc": 47,
+        "promotions_seniority_dpc": 48,
         "vigilance_and_discipline": 7,
         "recruitment_exams": 3,
         "apar_sparrow": 1
@@ -1696,10 +1695,10 @@
         "international_workers_ssa": 2
       },
       "governance_cbt": {
-        "cbt_and_committees": 11
+        "cbt_and_committees": 10
       },
       "unclassified": {
-        "general": 39
+        "general": 38
       }
     },
     "2010-2011": {
@@ -1726,9 +1725,9 @@
         "eoffice_and_software": 22
       },
       "hr_personnel_cadre": {
-        "transfers_and_postings": 24,
-        "benefits_allowances_leave": 8,
-        "promotions_seniority_dpc": 28,
+        "transfers_and_postings": 25,
+        "benefits_allowances_leave": 7,
+        "promotions_seniority_dpc": 29,
         "vigilance_and_discipline": 20,
         "apar_sparrow": 5,
         "recruitment_exams": 7
@@ -1760,7 +1759,7 @@
         "cbt_and_committees": 21
       },
       "unclassified": {
-        "general": 153
+        "general": 152
       }
     },
     "2011-2012": {
@@ -1770,8 +1769,8 @@
       },
       "compliance_recovery": {
         "coverage_and_inspection": 12,
-        "recovery_and_defaulters": 6,
-        "7a_and_quasi_judicial": 5
+        "recovery_and_defaulters": 5,
+        "7a_and_quasi_judicial": 6
       },
       "exempted_establishments": {
         "trust_compliance_audit": 9
@@ -1787,11 +1786,11 @@
       },
       "hr_personnel_cadre": {
         "promotions_seniority_dpc": 36,
-        "transfers_and_postings": 16,
+        "transfers_and_postings": 15,
         "benefits_allowances_leave": 19,
         "apar_sparrow": 8,
         "recruitment_exams": 19,
-        "vigilance_and_discipline": 23
+        "vigilance_and_discipline": 22
       },
       "legal_litigation": {
         "court_cases_and_orders": 16,
@@ -1802,7 +1801,7 @@
         "grievances_epfigms": 3
       },
       "training_research": {
-        "pdunass_natrss": 89
+        "pdunass_natrss": 90
       },
       "official_language": {
         "rajbhasha_and_events": 31
@@ -1820,7 +1819,7 @@
         "cbt_and_committees": 43
       },
       "unclassified": {
-        "general": 129
+        "general": 130
       }
     },
     "2012-2013": {
@@ -1846,12 +1845,12 @@
         "eoffice_and_software": 12
       },
       "hr_personnel_cadre": {
-        "promotions_seniority_dpc": 72,
-        "transfers_and_postings": 21,
+        "promotions_seniority_dpc": 71,
+        "transfers_and_postings": 23,
         "vigilance_and_discipline": 33,
-        "benefits_allowances_leave": 21,
+        "benefits_allowances_leave": 22,
         "apar_sparrow": 5,
-        "recruitment_exams": 12
+        "recruitment_exams": 13
       },
       "legal_litigation": {
         "court_cases_and_orders": 14,
@@ -1862,14 +1861,14 @@
         "grievances_epfigms": 7
       },
       "training_research": {
-        "pdunass_natrss": 136
+        "pdunass_natrss": 137
       },
       "official_language": {
         "rajbhasha_and_events": 16
       },
       "admin_procurement_facilities": {
         "buildings_and_premises": 7,
-        "vehicles_and_transport": 3,
+        "vehicles_and_transport": 4,
         "procurement_and_tenders": 2
       },
       "social_security_schemes": {
@@ -1880,7 +1879,7 @@
         "cbt_and_committees": 40
       },
       "unclassified": {
-        "general": 130
+        "general": 125
       }
     },
     "2013-2014": {
@@ -1911,7 +1910,7 @@
         "vigilance_and_discipline": 34,
         "promotions_seniority_dpc": 108,
         "recruitment_exams": 20,
-        "transfers_and_postings": 35,
+        "transfers_and_postings": 36,
         "apar_sparrow": 11
       },
       "legal_litigation": {
@@ -1929,8 +1928,8 @@
         "rajbhasha_and_events": 33
       },
       "admin_procurement_facilities": {
+        "vehicles_and_transport": 4,
         "procurement_and_tenders": 3,
-        "vehicles_and_transport": 3,
         "buildings_and_premises": 4
       },
       "social_security_schemes": {
@@ -1941,7 +1940,7 @@
         "cbt_and_committees": 31
       },
       "unclassified": {
-        "general": 135
+        "general": 133
       }
     },
     "2014-2015": {
@@ -1952,7 +1951,7 @@
         "digital_life_certificate": 1
       },
       "compliance_recovery": {
-        "recovery_and_defaulters": 15,
+        "recovery_and_defaulters": 16,
         "7a_and_quasi_judicial": 19,
         "coverage_and_inspection": 33
       },
@@ -1960,7 +1959,7 @@
         "trust_compliance_audit": 18
       },
       "finance_accounts_invest": {
-        "investment_and_portfolio": 24,
+        "investment_and_portfolio": 23,
         "budget_accounts_audit": 34,
         "interest_rate": 4
       },
@@ -1969,9 +1968,9 @@
         "uan_and_kyc": 38
       },
       "hr_personnel_cadre": {
-        "vigilance_and_discipline": 41,
+        "vigilance_and_discipline": 40,
         "transfers_and_postings": 21,
-        "promotions_seniority_dpc": 58,
+        "promotions_seniority_dpc": 59,
         "recruitment_exams": 33,
         "apar_sparrow": 6,
         "benefits_allowances_leave": 14
@@ -1985,13 +1984,13 @@
         "grievances_epfigms": 45
       },
       "training_research": {
-        "pdunass_natrss": 106
+        "pdunass_natrss": 105
       },
       "official_language": {
         "rajbhasha_and_events": 22
       },
       "admin_procurement_facilities": {
-        "buildings_and_premises": 23,
+        "buildings_and_premises": 25,
         "vehicles_and_transport": 2,
         "procurement_and_tenders": 6
       },
@@ -2003,7 +2002,7 @@
         "cbt_and_committees": 31
       },
       "unclassified": {
-        "general": 127
+        "general": 126
       }
     },
     "2015-2016": {
@@ -2013,8 +2012,8 @@
         "general_pension": 4
       },
       "compliance_recovery": {
-        "coverage_and_inspection": 27,
-        "recovery_and_defaulters": 15,
+        "coverage_and_inspection": 28,
+        "recovery_and_defaulters": 14,
         "7a_and_quasi_judicial": 9
       },
       "exempted_establishments": {
@@ -2033,7 +2032,7 @@
         "transfers_and_postings": 24,
         "vigilance_and_discipline": 62,
         "promotions_seniority_dpc": 71,
-        "recruitment_exams": 10,
+        "recruitment_exams": 11,
         "benefits_allowances_leave": 17,
         "apar_sparrow": 6
       },
@@ -2052,8 +2051,8 @@
         "rajbhasha_and_events": 26
       },
       "admin_procurement_facilities": {
-        "buildings_and_premises": 8,
-        "procurement_and_tenders": 7,
+        "buildings_and_premises": 7,
+        "procurement_and_tenders": 8,
         "vehicles_and_transport": 5
       },
       "social_security_schemes": {
@@ -2064,7 +2063,7 @@
         "cbt_and_committees": 29
       },
       "unclassified": {
-        "general": 113
+        "general": 112
       }
     },
     "2016-2017": {
@@ -2076,7 +2075,7 @@
       "compliance_recovery": {
         "coverage_and_inspection": 27,
         "7a_and_quasi_judicial": 8,
-        "recovery_and_defaulters": 9
+        "recovery_and_defaulters": 10
       },
       "exempted_establishments": {
         "trust_compliance_audit": 17
@@ -2088,7 +2087,7 @@
       },
       "it_digital_services": {
         "uan_and_kyc": 23,
-        "eoffice_and_software": 16
+        "eoffice_and_software": 17
       },
       "hr_personnel_cadre": {
         "vigilance_and_discipline": 28,
@@ -2106,7 +2105,7 @@
         "rti_act": 43
       },
       "training_research": {
-        "pdunass_natrss": 65
+        "pdunass_natrss": 62
       },
       "official_language": {
         "rajbhasha_and_events": 13
@@ -2114,7 +2113,7 @@
       "admin_procurement_facilities": {
         "buildings_and_premises": 21,
         "procurement_and_tenders": 8,
-        "vehicles_and_transport": 5
+        "vehicles_and_transport": 6
       },
       "social_security_schemes": {
         "special_schemes_campaigns": 7,
@@ -2130,7 +2129,7 @@
     "2017-2018": {
       "pension_eps": {
         "ppo_and_processing": 22,
-        "general_pension": 12,
+        "general_pension": 13,
         "digital_life_certificate": 6
       },
       "compliance_recovery": {
@@ -2152,15 +2151,15 @@
       },
       "hr_personnel_cadre": {
         "vigilance_and_discipline": 28,
+        "benefits_allowances_leave": 29,
         "transfers_and_postings": 23,
         "promotions_seniority_dpc": 79,
         "recruitment_exams": 23,
-        "benefits_allowances_leave": 29,
         "apar_sparrow": 12
       },
       "legal_litigation": {
         "advocates_and_panels": 6,
-        "court_cases_and_orders": 15
+        "court_cases_and_orders": 16
       },
       "citizen_services_rti": {
         "rti_act": 73,
@@ -2174,11 +2173,11 @@
       },
       "admin_procurement_facilities": {
         "buildings_and_premises": 24,
-        "vehicles_and_transport": 6,
-        "procurement_and_tenders": 10
+        "procurement_and_tenders": 10,
+        "vehicles_and_transport": 5
       },
       "social_security_schemes": {
-        "special_schemes_campaigns": 15,
+        "special_schemes_campaigns": 14,
         "international_workers_ssa": 8
       },
       "governance_cbt": {
@@ -2215,7 +2214,7 @@
       "hr_personnel_cadre": {
         "promotions_seniority_dpc": 46,
         "vigilance_and_discipline": 33,
-        "recruitment_exams": 18,
+        "recruitment_exams": 19,
         "benefits_allowances_leave": 27,
         "transfers_and_postings": 23,
         "apar_sparrow": 5
@@ -2246,7 +2245,7 @@
         "cbt_and_committees": 18
       },
       "unclassified": {
-        "general": 97
+        "general": 96
       }
     },
     "2019-2020": {
@@ -2373,7 +2372,7 @@
     "2021-2022": {
       "pension_eps": {
         "digital_life_certificate": 8,
-        "ppo_and_processing": 5
+        "ppo_and_processing": 6
       },
       "compliance_recovery": {
         "recovery_and_defaulters": 2,
@@ -2389,14 +2388,14 @@
         "investment_and_portfolio": 1
       },
       "it_digital_services": {
-        "eoffice_and_software": 7,
+        "eoffice_and_software": 6,
         "uan_and_kyc": 3
       },
       "hr_personnel_cadre": {
         "benefits_allowances_leave": 14,
         "transfers_and_postings": 13,
-        "recruitment_exams": 48,
-        "promotions_seniority_dpc": 31,
+        "recruitment_exams": 50,
+        "promotions_seniority_dpc": 29,
         "vigilance_and_discipline": 12,
         "apar_sparrow": 5
       },
@@ -2413,7 +2412,7 @@
         "rajbhasha_and_events": 15
       },
       "admin_procurement_facilities": {
-        "procurement_and_tenders": 7,
+        "procurement_and_tenders": 6,
         "buildings_and_premises": 4
       },
       "social_security_schemes": {
@@ -2424,7 +2423,7 @@
         "cbt_and_committees": 15
       },
       "unclassified": {
-        "general": 43
+        "general": 44
       }
     },
     "2022-2023": {
@@ -2439,7 +2438,7 @@
         "recovery_and_defaulters": 3
       },
       "exempted_establishments": {
-        "trust_compliance_audit": 4
+        "trust_compliance_audit": 3
       },
       "finance_accounts_invest": {
         "interest_rate": 7,
@@ -2453,7 +2452,7 @@
       "hr_personnel_cadre": {
         "benefits_allowances_leave": 21,
         "recruitment_exams": 10,
-        "promotions_seniority_dpc": 38,
+        "promotions_seniority_dpc": 40,
         "vigilance_and_discipline": 24,
         "transfers_and_postings": 33,
         "apar_sparrow": 6
@@ -2463,7 +2462,7 @@
       },
       "citizen_services_rti": {
         "rti_act": 50,
-        "grievances_epfigms": 13
+        "grievances_epfigms": 11
       },
       "training_research": {
         "pdunass_natrss": 59
@@ -2472,15 +2471,16 @@
         "rajbhasha_and_events": 13
       },
       "admin_procurement_facilities": {
-        "buildings_and_premises": 7,
-        "procurement_and_tenders": 7
+        "buildings_and_premises": 6,
+        "procurement_and_tenders": 7,
+        "vehicles_and_transport": 1
       },
       "social_security_schemes": {
         "special_schemes_campaigns": 10,
         "international_workers_ssa": 2
       },
       "governance_cbt": {
-        "cbt_and_committees": 6
+        "cbt_and_committees": 7
       },
       "unclassified": {
         "general": 36
@@ -2510,10 +2510,10 @@
         "eoffice_and_software": 4
       },
       "hr_personnel_cadre": {
-        "benefits_allowances_leave": 14,
+        "benefits_allowances_leave": 15,
         "promotions_seniority_dpc": 32,
-        "transfers_and_postings": 15,
-        "recruitment_exams": 20,
+        "transfers_and_postings": 14,
+        "recruitment_exams": 19,
         "vigilance_and_discipline": 20,
         "apar_sparrow": 7
       },
@@ -2532,7 +2532,7 @@
       },
       "admin_procurement_facilities": {
         "procurement_and_tenders": 5,
-        "buildings_and_premises": 6
+        "buildings_and_premises": 7
       },
       "social_security_schemes": {
         "international_workers_ssa": 4,
@@ -2734,15 +2734,15 @@
         "budget_accounts_audit": 9
       },
       "it_digital_services": {
-        "eoffice_and_software": 6
+        "eoffice_and_software": 7
       },
       "hr_personnel_cadre": {
         "apar_sparrow": 1,
-        "benefits_allowances_leave": 15,
+        "benefits_allowances_leave": 14,
         "promotions_seniority_dpc": 16,
         "transfers_and_postings": 8,
         "recruitment_exams": 2,
-        "vigilance_and_discipline": 6
+        "vigilance_and_discipline": 5
       },
       "legal_litigation": {
         "court_cases_and_orders": 5
@@ -2758,7 +2758,7 @@
         "rajbhasha_and_events": 3
       },
       "admin_procurement_facilities": {
-        "buildings_and_premises": 2,
+        "buildings_and_premises": 3,
         "vehicles_and_transport": 1
       },
       "social_security_schemes": {
@@ -2774,113 +2774,113 @@
     }
   },
   "confidence_counts": {
-    "0": 417,
-    "1": 1948,
-    "2": 1189,
-    "3": 5957
+    "0": 413,
+    "1": 1947,
+    "2": 1195,
+    "3": 5956
   },
   "confidence_timeline": {
     "2009-2010": {
       "0": 5,
-      "1": 75,
-      "2": 32,
+      "1": 76,
+      "2": 31,
       "3": 144
     },
     "2010-2011": {
       "0": 30,
       "1": 188,
-      "2": 61,
-      "3": 287
+      "2": 62,
+      "3": 286
     },
     "2011-2012": {
-      "0": 16,
-      "1": 183,
-      "2": 76,
+      "0": 17,
+      "1": 181,
+      "2": 77,
       "3": 366
     },
     "2012-2013": {
       "0": 25,
-      "1": 179,
-      "2": 70,
+      "1": 177,
+      "2": 72,
       "3": 405
     },
     "2013-2014": {
-      "0": 47,
-      "1": 150,
-      "2": 96,
-      "3": 547
+      "0": 46,
+      "1": 152,
+      "2": 97,
+      "3": 545
     },
     "2014-2015": {
-      "0": 47,
-      "1": 147,
+      "0": 46,
+      "1": 148,
       "2": 141,
       "3": 524
     },
     "2015-2016": {
-      "0": 32,
-      "1": 152,
+      "0": 31,
+      "1": 153,
       "2": 106,
       "3": 489
     },
     "2016-2017": {
-      "0": 25,
-      "1": 124,
-      "2": 100,
-      "3": 458
+      "0": 24,
+      "1": 125,
+      "2": 101,
+      "3": 457
     },
     "2017-2018": {
       "0": 40,
-      "1": 123,
-      "2": 81,
+      "1": 124,
+      "2": 80,
       "3": 498
     },
     "2018-2019": {
-      "0": 48,
-      "1": 91,
-      "2": 82,
-      "3": 421
+      "0": 47,
+      "1": 92,
+      "2": 83,
+      "3": 420
     },
     "2019-2020": {
       "0": 15,
-      "1": 101,
-      "2": 73,
-      "3": 285
+      "1": 98,
+      "2": 74,
+      "3": 287
     },
     "2020-2021": {
       "0": 7,
-      "1": 103,
-      "2": 27,
+      "1": 104,
+      "2": 26,
       "3": 140
     },
     "2021-2022": {
       "0": 10,
-      "1": 58,
-      "2": 28,
+      "1": 59,
+      "2": 27,
       "3": 203
     },
     "2022-2023": {
       "0": 3,
-      "1": 76,
-      "2": 45,
+      "1": 75,
+      "2": 46,
       "3": 284
     },
     "2023-2024": {
       "0": 6,
-      "1": 61,
-      "2": 45,
-      "3": 279
+      "1": 60,
+      "2": 44,
+      "3": 281
     },
     "2024-2025": {
       "0": 8,
       "1": 46,
-      "2": 40,
-      "3": 262
+      "2": 39,
+      "3": 263
     },
     "2025-2026": {
       "0": 4,
-      "1": 39,
-      "2": 37,
-      "3": 197
+      "1": 38,
+      "2": 39,
+      "3": 196
     },
     "2026-2027": {
       "0": 1,
@@ -2890,8 +2890,8 @@
     },
     "Unknown": {
       "0": 48,
-      "1": 44,
-      "2": 41,
+      "1": 43,
+      "2": 42,
       "3": 99
     }
   },

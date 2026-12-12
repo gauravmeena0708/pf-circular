@@ -1,6 +1,6 @@
 {
-  "unclassified_count": 1447,
-  "review_count": 2365,
+  "unclassified_count": 1437,
+  "review_count": 2360,
   "sample": [
     {
       "id": 10,
@@ -193,14 +193,6 @@
       "fy": "2025-2026",
       "confidence": "low",
       "assigned_domain": "hr_personnel_cadre"
-    },
-    {
-      "id": 204,
-      "title": "Revised rate of interest for Q3 with regard to Staff Provident Fund for the year 2025-26 in EPFO - Regarding संख्या: एच. आर. डी./3 (2) 2012/एसपीएफ/1448 dated 27/10/2025",
-      "circular_no": "संख्या: एच. आर. डी./3 (2) 2012/एसपीएफ/1448",
-      "fy": "2025-2026",
-      "confidence": "low",
-      "assigned_domain": "finance_accounts_invest"
     },
     {
       "id": 206,
@@ -801,6 +793,14 @@
       "fy": "2024-2025",
       "confidence": "low",
       "assigned_domain": "compliance_recovery"
+    },
+    {
+      "id": 688,
+      "title": "Work allocation in Official Language Division",
+      "circular_no": "No.ASD-1/Gr.Btransferposting/2020/204",
+      "fy": "2024-2025",
+      "confidence": "low",
+      "assigned_domain": "unclassified"
     }
   ]
 }

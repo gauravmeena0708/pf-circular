@@ -5,8 +5,17 @@ const vm = require('node:vm');
 const context = vm.createContext({});
 vm.runInContext(fs.readFileSync('explorer-data.js', 'utf8') + '\nthis.data = ExplorerData;', context);
 const data = context.data;
-const assignments = JSON.parse(fs.readFileSync('data/topics/assignments.json', 'utf8')).rows;
-const documents = JSON.parse(fs.readFileSync('data/search/catalog.json', 'utf8')).documents;
+const catalog = JSON.parse(fs.readFileSync('data/search/catalog.json', 'utf8'));
+const assignmentAsset = JSON.parse(fs.readFileSync('data/topics/assignments.json', 'utf8'));
+assert.ok(catalog.build_id, 'Search catalog must have a build ID');
+assert.equal(assignmentAsset.build_id, catalog.build_id, 'Topic assignments must match the search catalog build');
+for (const name of ['summary', 'network', 'milestones']) {
+    const asset = JSON.parse(fs.readFileSync(`data/topics/${name}.json`, 'utf8'));
+    assert.equal(asset.build_id, catalog.build_id, `Topic ${name} must match the search catalog build`);
+}
+const assignments = assignmentAsset.rows;
+const documents = catalog.documents;
+assert.equal(assignments.length, documents.length);
 const filters = {
     activeTier: 'policy', selectedFY: '2025-2026', selectedDivision: 'HRM', selectedDocType: ''
 };
