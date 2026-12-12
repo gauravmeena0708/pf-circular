@@ -1,7 +1,21 @@
 # EPFO Circular Archive MCP
 
-The Worker exposes the public EPFO circular archive over streamable HTTP at
-[the hosted MCP endpoint](https://mcp.gauravmeena0708.workers.dev/mcp).
+## Connect to the public server
+
+Use [the public endpoint](https://mcp.gauravmeena0708.workers.dev/mcp) in any MCP
+client that supports Streamable HTTP. The server requires no sign-in or API key.
+
+With the Codex CLI, run the following commands.
+
+```sh
+codex mcp add pf_circular --url https://mcp.gauravmeena0708.workers.dev/mcp
+codex mcp list
+```
+
+Open a new Codex session and try asking it to find circular `10800` or show the
+historical timeline of EPFO online claim filing and employer verification.
+
+## Archive tools
 
 `search_circulars` accepts title or PDF text keywords or a circular number. It returns the
 match count and up to 20 results, with official English and Hindi PDF links
@@ -31,10 +45,13 @@ Example arguments
 }
 ```
 
+## Local development
+
 Run these commands from this directory for local development and deployment.
 
 ```sh
 npm ci
+npm test
 npm run type-check
 npm run dev
 npm run deploy

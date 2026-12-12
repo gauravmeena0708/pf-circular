@@ -2,6 +2,10 @@
 
 This project fetches circulars from the Employees' Provident Fund Organisation (EPFO) India website. It extracts metadata, downloads PDF circulars, extracts text from the first two pages using direct PDF text with an OCR fallback, and builds a static client-side search index.
 
+## Use the archive with MCP
+
+Search EPFO circulars and retrieve the historical online claims timeline from an MCP client. The public server is available without an account or API key. See the [MCP quickstart](mcp/README.md#connect-to-the-public-server) for the endpoint, Codex setup, and example tool calls.
+
 ## Features
 
 *   **Circular Metadata Fetching:** Automatically scrapes the official EPFO website to gather metadata for circulars, including title, circular number, date, and direct PDF download links.

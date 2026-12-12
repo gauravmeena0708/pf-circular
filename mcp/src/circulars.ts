@@ -160,6 +160,7 @@ export async function searchCirculars(input: z.output<typeof searchInput>) {
 	const query = normalize(input.query);
 	if (!query) throw new Error("Enter keywords or a circular number with letters or digits.");
 	const terms = [...new Set(query.split(" "))];
+	// The archive's postings omit single-character terms.
 	const indexedTerms = terms.filter((term) => Array.from(term).length >= 2);
 	const manifest = await readArchiveJson<Manifest>("search/manifest.json");
 	if (manifest.version !== 2 || !/^[a-f0-9]{64}$/.test(manifest.build_id)) {
@@ -185,7 +186,7 @@ export async function searchCirculars(input: z.output<typeof searchInput>) {
 		const normalizedTitle = ` ${normalize(title ?? "")} `;
 		const metadata = `${normalizedTitle}${normalizedNumber} `;
 		const metadataMatch = terms.every((term) => metadata.includes(` ${term} `));
-		const indexMatch = indexedTerms.length === terms.length && indexedIds.has(id);
+		const indexMatch = indexedIds.has(id);
 		if (!metadataMatch && !indexMatch) continue;
 
 		let rank = metadataMatch ? 1 : 0;

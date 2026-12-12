@@ -8,6 +8,7 @@
     "format": "oxfmt --write .",
     "lint:fix": "oxlint --fix",
     "start": "wrangler dev",
+    "test": "node --test test/*.test.mjs",
     "cf-typegen": "wrangler types",
     "type-check": "tsc --noEmit"
   },
