@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
 import { searchCirculars, searchInput } from "./circulars";
+import onlineClaimsTimeline from "../../data/policy/online-claims.json";
 
 function createServer() {
 	const server = new McpServer({
@@ -13,7 +14,7 @@ function createServer() {
 		"search_circulars",
 		{
 			description:
-				"Search public EPFO circulars by title or circular number. Returns official PDF links and optional excerpts from the first two indexed PDF pages.",
+				"Search EPFO circular titles, reference numbers, and indexed PDF text. Returns original official links and optional excerpts with source pages where available.",
 			inputSchema: searchInput,
 			annotations: { readOnlyHint: true, openWorldHint: true },
 		},
@@ -36,6 +37,20 @@ function createServer() {
 				};
 			}
 		},
+	);
+
+	server.registerTool(
+		"get_policy_timeline",
+		{
+			description:
+				"Get the curated historical timeline of EPFO online claim filing and verification, with page evidence and links between circulars.",
+			inputSchema: z.object({}),
+			annotations: { readOnlyHint: true },
+		},
+		async () => ({
+			content: [{ type: "text", text: JSON.stringify(onlineClaimsTimeline) }],
+			structuredContent: onlineClaimsTimeline,
+		}),
 	);
 
 	server.registerTool(

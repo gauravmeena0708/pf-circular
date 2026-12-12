@@ -3,16 +3,22 @@
 The Worker exposes the public EPFO circular archive over streamable HTTP at
 [the hosted MCP endpoint](https://mcp.gauravmeena0708.workers.dev/mcp).
 
-`search_circulars` accepts title keywords or a circular number. It returns the
+`search_circulars` accepts title or PDF text keywords or a circular number. It returns the
 match count and up to 20 results, with official English and Hindi PDF links
 where available. Use `financial_year` (for example, `2026-2027`) and
 `division` (for example, `Compliance`) to narrow the results. Exact circular
 numbers rank first.
 
 Set `include_excerpts` to `true` to include short excerpts from available
-extracted text. Each excerpt links to its source PDF. The archive indexes up to
-two pages per PDF and uses OCR when needed. The Worker reads published archive
-data from GitHub Pages.
+extracted text. When page offsets are available, each excerpt identifies its
+PDF page and links directly to it. Older records can have document-level
+excerpts. Search covers the indexed pages, usually the first two, and uses the
+archive's published search index on GitHub Pages.
+
+`get_policy_timeline` returns the historical online claims pilot. It includes
+issue and effective dates, page evidence, and the specific instructions that
+later circulars cited or put on hold. The data is in
+[online-claims.json](../data/policy/online-claims.json).
 
 Example arguments
 

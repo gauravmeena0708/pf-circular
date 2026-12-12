@@ -157,6 +157,7 @@ def extract_pdf_text_from_url(pdf_url, max_pages=2, retries=3):
     """
     Downloads a PDF from a URL with retries and rate limiting, extracts text from up to `max_pages` pages
     using direct PyMuPDF text extraction first, falling back to OCR if needed.
+    Pass max_pages=None to extract the entire PDF.
     Returns a metadata dictionary with extracted text or None if error.
     """
     if not pdf_url:
@@ -180,84 +181,69 @@ def extract_pdf_text_from_url(pdf_url, max_pages=2, retries=3):
                 return None
 
     try:
-        print(f"    Opening PDF with PyMuPDF...")
-        pdf_document = fitz.open(stream=pdf_bytes, filetype="pdf")
-        total_pages = len(pdf_document)
-        if total_pages == 0:
-            print(f"    PDF is empty: {pdf_url}")
-            pdf_document.close()
-            return None
+        return extract_pdf_text(pdf_bytes, max_pages)
+    except Exception as e:
+        print(f"    Error processing PDF {pdf_url}: {e}")
+        return None
 
-        pages_to_process = min(total_pages, max_pages)
-        page_texts = []
-        extraction_methods = []
+
+def extract_pdf_text(pdf_bytes, max_pages=2):
+    """Extract PDF text with source page numbers and Unicode character offsets."""
+    pages = []
+    page_spans = []
+    extraction_methods = set()
+    offset = 0
+
+    with fitz.open(stream=pdf_bytes, filetype="pdf") as document:
+        total_pages = len(document)
+        if total_pages == 0:
+            return None
+        pages_to_process = total_pages if max_pages is None else min(total_pages, max_pages)
 
         for page_num in range(pages_to_process):
-            page = pdf_document.load_page(page_num)
-            direct_text = page.get_text("text").strip()
-            
-            # Use direct text if it yields >= 50 characters of content
-            if len(direct_text) >= 50:
-                page_texts.append(direct_text)
-                extraction_methods.append("direct_text")
-            else:
-                # Scanned/image page fallback to Tesseract OCR
+            page = document.load_page(page_num)
+            text = page.get_text("text").strip()
+            method = "direct_text"
+
+            if len(text) < 50:
                 try:
                     pix = page.get_pixmap(dpi=300)
-                    img_bytes = pix.tobytes("png")
-                    img = Image.open(io.BytesIO(img_bytes))
-                    ocr_text = pytesseract.image_to_string(img, lang='eng').strip()
+                    with Image.open(io.BytesIO(pix.tobytes("png"))) as image:
+                        ocr_text = pytesseract.image_to_string(image, lang='eng').strip()
                     if ocr_text:
-                        page_texts.append(ocr_text)
-                        extraction_methods.append("ocr")
-                    elif direct_text:
-                        page_texts.append(direct_text)
-                        extraction_methods.append("direct_text")
+                        text = ocr_text
+                        method = "ocr"
                 except pytesseract.TesseractNotFoundError:
-                    if direct_text:
-                        page_texts.append(direct_text)
-                        extraction_methods.append("direct_text")
-                    else:
+                    if not text:
                         print("    Tesseract OCR not found.")
-                        pdf_document.close()
                         return {
                             "ocr_content": "OCR_ERROR: Tesseract not found",
                             "method": "failed",
                             "total_pages": total_pages,
                             "pages_indexed": 0,
-                            "indexed_at": datetime.now(timezone.utc).isoformat()
+                            "indexed_at": datetime.now(timezone.utc).isoformat(),
                         }
 
-        pdf_document.close()
+            text = clean_extracted_text(text)
+            if not text:
+                continue
+            if pages:
+                offset += 2  # The blank line between pages.
+            page_spans.append([page_num + 1, offset, offset + len(text)])
+            pages.append(text)
+            offset += len(text)
+            extraction_methods.add(method)
 
-        raw_combined = "\n\n".join(page_texts)
-        cleaned_text = clean_extracted_text(raw_combined)
-
-        if "direct_text" in extraction_methods and "ocr" in extraction_methods:
-            final_method = "hybrid"
-        elif "ocr" in extraction_methods:
-            final_method = "ocr"
-        else:
-            final_method = "direct_text"
-
-        print(f"    Extraction successful for {pdf_url.split('/')[-1]} ({pages_to_process}/{total_pages} pages, method: {final_method}).")
-
-        return {
-            "ocr_content": cleaned_text,
-            "method": final_method,
-            "total_pages": total_pages,
-            "pages_indexed": pages_to_process,
-            "indexed_at": datetime.now(timezone.utc).isoformat()
-        }
-
-    except SourceUnavailable:
-        raise
-    except requests.exceptions.RequestException as e:
-        print(f"    Error downloading PDF {pdf_url}: {e}")
-        return None
-    except Exception as e:
-        print(f"    Error processing PDF {pdf_url}: {e}")
-        return None
+    method = "hybrid" if len(extraction_methods) > 1 else next(iter(extraction_methods), "direct_text")
+    print(f"    Extraction processed {pages_to_process}/{total_pages} pages (method: {method}).")
+    return {
+        "ocr_content": "\n\n".join(pages),
+        "page_spans": page_spans,
+        "method": method,
+        "total_pages": total_pages,
+        "pages_indexed": pages_to_process,
+        "indexed_at": datetime.now(timezone.utc).isoformat(),
+    }
 
 # --- Main Data Fetching Logic ---
 def fetch_circular_metadata():
