@@ -5,6 +5,7 @@
   "documents": [
     {
       "id": "10800",
+      "title": "Claim settlement procedure issued",
       "reference": "Manual/Amendment/2011/Pt./10800",
       "issued_on": "2017-08-24",
       "effective_on": null,
@@ -19,6 +20,7 @@
     },
     {
       "id": "20514",
+      "title": "Online filing required above claim thresholds",
       "reference": "WSU/17(1)2017/Frauds/20514",
       "issued_on": "2018-02-27",
       "effective_on": null,
@@ -33,6 +35,7 @@
     },
     {
       "id": "1276",
+      "title": "Online-only filing put on hold",
       "reference": "WSU/17(4)2015/F/Part/1276",
       "issued_on": "2018-04-13",
       "effective_on": null,
@@ -47,6 +50,7 @@
     },
     {
       "id": "3222",
+      "title": "Employer verification put on hold",
       "reference": "WSU/17(4)2015/Frauds/part-I/3222",
       "issued_on": "2018-05-14",
       "effective_on": null,

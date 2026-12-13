@@ -13,7 +13,9 @@
         milestones: null,
         assignments: null,
         catalog: null,
-        activeView: 'atlas',        // 'atlas' | 'network' | 'milestones' | 'matrix'
+        policyTimelineRequest: null,
+        archiveReady: false,
+        activeView: 'atlas',
         activeTier: 'policy',       // 'all' | 'policy' | 'admin'
         selectedFY: '',             // '' or 'YYYY-YYYY'
         selectedDivision: '',       // '' or division name
@@ -33,14 +35,24 @@
             network: document.getElementById('tabNetwork'),
             milestones: document.getElementById('tabMilestones'),
             matrix: document.getElementById('tabMatrix'),
+            changes: document.getElementById('tabChanges'),
         },
         panels: {
             atlas: document.getElementById('panelAtlas'),
             network: document.getElementById('panelNetwork'),
             milestones: document.getElementById('panelMilestones'),
             matrix: document.getElementById('panelMatrix'),
+            changes: document.getElementById('panelChanges'),
         },
         signalButtons: document.querySelectorAll('.signal-btn'),
+        controls: document.querySelector('.controls-bar'),
+        policyTitle: document.getElementById('policyChangesTitle'),
+        policyScope: document.getElementById('policyChangesScope'),
+        policyStatus: document.getElementById('policyChangesStatus'),
+        policyRetry: document.getElementById('policyChangesRetry'),
+        policyContent: document.getElementById('policyChangesContent'),
+        policySteps: document.getElementById('policyChangesSteps'),
+        policyEvidence: document.getElementById('policyChangesEvidence'),
         yearSelect: document.getElementById('yearFilterSelect'),
         divisionSelect: document.getElementById('divisionFilterSelect'),
         docTypeSelect: document.getElementById('docTypeFilterSelect'),
@@ -78,6 +90,17 @@
     // --- Data Loading ---
 
     async function init() {
+        Object.entries(elements.tabs).forEach(([viewName, btn]) => {
+            btn.addEventListener('click', () => {
+                if (state.activeView !== viewName) window.location.hash = viewName;
+            });
+        });
+
+        window.addEventListener('hashchange', updateViewFromHash);
+
+        elements.policyRetry.addEventListener('click', updateViewFromHash);
+        updateViewFromHash();
+
         try {
             // Load compact initial assets in parallel
             const [taxResp, sumResp, netResp, msResp] = await Promise.all([
@@ -93,7 +116,7 @@
             state.milestones = msResp;
 
             await ensureAssignmentsAndCatalog();
-            updateMetrics();
+            state.archiveReady = true;
 
             // Populate filter selects
             populateFilters();
@@ -101,14 +124,7 @@
             // Setup event listeners
             setupEventListeners();
 
-            // Handle URL Hash if specified
-            const initialHash = window.location.hash.replace('#', '').toLowerCase();
-            if (['atlas', 'network', 'milestones', 'matrix'].includes(initialHash)) {
-                switchView(initialHash);
-            } else {
-                renderActiveView();
-            }
-
+            if (state.activeView !== 'changes') renderActiveView();
             updateMetrics();
         } catch (err) {
             console.error('Failed to initialize Policy Intelligence Hub:', err);
@@ -185,11 +201,6 @@
     }
 
     function setupEventListeners() {
-        // View tabs
-        Object.entries(elements.tabs).forEach(([viewName, btn]) => {
-            if (btn) btn.addEventListener('click', () => switchView(viewName));
-        });
-
         // Signal tier switch
         elements.signalButtons.forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -275,9 +286,14 @@
         }, 150));
     }
 
-    function switchView(viewName) {
+    function updateViewFromHash() {
+        const [viewName, circularId] = window.location.hash.slice(1).toLowerCase().split('/');
+        switchView(Object.hasOwn(elements.tabs, viewName) ? viewName : 'atlas', circularId);
+    }
+
+    function switchView(viewName, circularId) {
         state.activeView = viewName;
-        window.location.hash = viewName;
+        elements.controls.classList.toggle('policy-changes-active', viewName === 'changes');
 
         Object.entries(elements.tabs).forEach(([name, btn]) => {
             const isActive = name === viewName;
@@ -289,10 +305,11 @@
             panel.classList.toggle('active', name === viewName);
         });
 
-        renderActiveView();
+        renderActiveView(circularId);
     }
 
-    function renderActiveView() {
+    function renderActiveView(circularId) {
+        if (!state.archiveReady && state.activeView !== 'changes') return;
         switch (state.activeView) {
             case 'atlas':
                 renderTreemap();
@@ -306,7 +323,100 @@
             case 'matrix':
                 renderMatrix();
                 break;
+            case 'changes':
+                renderPolicyChanges(circularId);
+                break;
         }
+    }
+
+    async function renderPolicyChanges(circularId) {
+        elements.policyRetry.hidden = true;
+        if (!elements.policyStatus.hidden) elements.policyStatus.textContent = 'Loading the timeline…';
+        const request = state.policyTimelineRequest ||= fetch('data/policy/online-claims.json').then(response => {
+            if (!response.ok) throw new Error(`Policy timeline returned HTTP ${response.status}`);
+            return response.json();
+        });
+        try {
+            const timeline = await request;
+            if (state.activeView !== 'changes') return;
+            const documents = [...timeline.documents].sort((a, b) => a.issued_on.localeCompare(b.issued_on));
+            const selected = documents.find(doc => doc.id === circularId) ?? documents[0];
+            if (!selected) throw new Error('No circulars in the policy timeline.');
+            if (!elements.policySteps.childElementCount) {
+                elements.policyTitle.textContent = timeline.title;
+                elements.policyScope.textContent = timeline.scope;
+                const dateFormat = new Intl.DateTimeFormat('en-IN', {
+                    dateStyle: 'medium',
+                    timeZone: 'UTC'
+                });
+                elements.policySteps.innerHTML = documents.map(doc => `
+                    <li><a href="#changes/${escapeHtml(doc.id)}" data-circular="${escapeHtml(doc.id)}">
+                        <time datetime="${escapeHtml(doc.issued_on)}">${dateFormat.format(new Date(doc.issued_on))} · ${escapeHtml(doc.id)}</time>
+                        <strong>${escapeHtml(doc.title)}</strong>
+                    </a></li>
+                `).join('');
+            }
+            const activeLink = elements.policySteps.querySelector('[aria-current]');
+            activeLink?.removeAttribute('aria-current');
+            for (const link of elements.policySteps.querySelectorAll('[data-circular]')) {
+                if (link.dataset.circular === selected.id) link.setAttribute('aria-current', 'step');
+            }
+            renderPolicyEvidence(timeline, selected);
+            elements.policyStatus.hidden = true;
+            elements.policyContent.hidden = false;
+            if (circularId && activeLink &&
+                (matchMedia('(max-width: 650px)').matches || !elements.policySteps.contains(document.activeElement))) {
+                document.getElementById('policyEvidenceTitle').focus();
+            }
+        } catch (error) {
+            if (state.policyTimelineRequest === request) state.policyTimelineRequest = null;
+            if (state.activeView !== 'changes') return;
+            console.error('Unable to load the policy timeline:', error);
+            elements.policyContent.hidden = true;
+            elements.policyStatus.hidden = false;
+            elements.policyStatus.textContent = 'Unable to load the policy timeline.';
+            elements.policyRetry.hidden = false;
+        }
+    }
+
+    function renderPolicyEvidence(timeline, selected) {
+        const { evidence } = selected;
+        const relationships = timeline.relationships.filter(link => link.from === selected.id || link.to === selected.id);
+        const relationshipRows = relationships.map(link => {
+            const outgoing = link.from === selected.id;
+            const other = outgoing ? link.to : link.from;
+            const source = timeline.documents.find(doc => doc.id === link.from);
+            const onHold = link.type === 'holds_in_abeyance';
+            const label = outgoing ? (onHold ? 'Puts on hold' : 'Cites') : (onHold ? 'Put on hold by' : 'Cited by');
+            const otherLink = `<a href="#changes/${escapeHtml(other)}">circular ${escapeHtml(other)}</a>`;
+            const provision = escapeHtml(link.to_provision);
+            const description = outgoing && provision ? `${provision} in ${otherLink}` : otherLink;
+            const sameEvidencePage = link.source_page === source.evidence.page;
+            const sourceUrl = new URL(sameEvidencePage ? source.evidence.reading_url : source.evidence.official_pdf);
+            if (!sameEvidencePage) sourceUrl.hash = `page=${link.source_page}`;
+            return `<li>
+                <strong>${label}</strong> ${description}
+                ${!outgoing && provision ? `<small>${provision}</small>` : ''}
+                ${link.condition ? `<small>${escapeHtml(link.condition)}</small>` : ''}
+                <small><a href="${escapeHtml(sourceUrl.href)}">${escapeHtml(link.source_provision)}, page ${link.source_page} of circular ${escapeHtml(source.id)}</a></small>
+            </li>`;
+        }).join('');
+        const officialLabel = `Official EPFO PDF, page ${evidence.page}`;
+        elements.policyEvidence.innerHTML = `
+            <div class="policy-reference">${escapeHtml(selected.reference)}</div>
+            <h3 id="policyEvidenceTitle" tabindex="-1">${escapeHtml(selected.title)}</h3>
+            <p>${escapeHtml(selected.summary)}</p>
+            ${relationshipRows ? `<h4>Document relationships</h4><ul>${relationshipRows}</ul>` : ''}
+            <h4>Source evidence</h4>
+            <ul>
+                <li><a href="${escapeHtml(evidence.official_pdf)}">${officialLabel}</a>
+                    <small>${escapeHtml(evidence.provision)}</small>
+                </li>
+                <li><a href="${escapeHtml(evidence.reading_url)}">Read the available copy</a>
+                    <small>${escapeHtml(evidence.reading_source)}</small>
+                </li>
+            </ul>
+        `;
     }
 
     function filteredRows() {
