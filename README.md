@@ -6,6 +6,14 @@ This project fetches circulars from the Employees' Provident Fund Organisation (
 
 Search EPFO circulars and retrieve the historical online claims timeline from an MCP client. The public server is available without an account or API key. See the [MCP quickstart](mcp/README.md#connect-to-the-public-server) for the endpoint, Codex setup, and example tool calls.
 
+## Manual of Accounting Procedure
+
+[map.html](map.html) shows the EPFO Manual of Accounting Procedure, Parts I to IV, chapter by chapter, with the
+circulars that amend, supersede, clarify, apply or cite each paragraph. It also has a search over the Manual and a
+table of all recorded changes. Circular search results carry MAP badges that open the linked paragraph. The data
+is in `data/map/`; its text is read from scans by OCR and the links were read by AI tools, so it is not an official
+consolidated text.
+
 ## Features
 
 *   **Circular Metadata Fetching:** Automatically scrapes the official EPFO website to gather metadata for circulars, including title, circular number, date, and direct PDF download links.
