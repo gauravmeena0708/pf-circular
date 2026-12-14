@@ -1,0 +1,88 @@
+{
+ "version": 1,
+ "build_id": "04d1b92e4caf5bf91f4d22a4422f2c6949ca606962dbbd4457b1031f91456d27",
+ "built": "2026-12-14",
+ "notice": "Machine-read text of the EPFO Manual of Accounting Procedure, read from scanned copies by OCR. Check any quotation against the PDF page given before relying on it. Links between circulars and MAP paragraphs were read by one AI tool and checked by another; they are not an official consolidated text of the Manual.",
+ "source": "pf-manuals, tools/build_bundle.py",
+ "parts": [
+  {
+   "id": "map-part-1",
+   "short": "Part I",
+   "title": "Manual of Accounting Procedure, Part I: General (common to all the three Schemes)",
+   "edition": "1997 edition (adopted 02.12.1997)",
+   "chapters": 17,
+   "items": 536,
+   "annexures": 97,
+   "known_gaps": [
+    "9 paragraph numbers were not found in the scan and are missing here: 4.2.8, 4.2.9, 4.2.10, 4.2.11, 4.5.5, 7.9.2, 8.1.15, 11.2.11, 14.3.12."
+   ],
+   "file": "part-map-part-1.json"
+  },
+  {
+   "id": "map-part-2a",
+   "short": "Part II-A",
+   "title": "Manual of Accounting Procedure, Part II-A: Employees' Provident Funds Scheme, 1952",
+   "edition": "1997 edition (adopted 02.12.1997)",
+   "chapters": 14,
+   "items": 445,
+   "annexures": 9,
+   "known_gaps": [
+    "31 paragraph numbers were not found in the scan and are missing here: 1.2.2, 2.1.2, 3.1.9, 6.1.11, 6.1.17, 6.1.18, 7.1.6, 7.1.7, 7.1.8, 7.1.9, 8.4.8, 8.5.4, 8.5.7, 9.3.3, 9.3.4, 9.3.5, 9.3.6, 9.3.22, 9.3.23, 9.4.3, 9.19.2, 9.26.5, 9.26.6, 9.26.7, 10.1.6, 10.3.8, 10.16, 10.17, 10.21, 11.8.3.6, 12.4.6."
+   ],
+   "file": "part-map-part-2a.json"
+  },
+  {
+   "id": "map-part-2b",
+   "short": "Part II-B",
+   "title": "Manual of Accounting Procedure, Part II-B: The Employees' Deposit Linked Insurance Scheme, 1976",
+   "edition": "1997 edition (adopted 02.12.1997)",
+   "chapters": 2,
+   "items": 53,
+   "annexures": 3,
+   "known_gaps": [
+    "1 paragraph numbers were not found in the scan and are missing here: 2.7."
+   ],
+   "file": "part-map-part-2b.json"
+  },
+  {
+   "id": "map-part-3",
+   "short": "Part III",
+   "title": "Manual of Accounting Procedure, Part III: Employees' Pension Scheme, 1995",
+   "edition": "Edition before the 2024 revision; the 2024 revised Part III is not yet included",
+   "chapters": 15,
+   "items": 221,
+   "annexures": 16,
+   "known_gaps": [
+    "The scanned copy lacks chapter 8 except paragraph 8.8.",
+    "45 paragraph numbers were not found in the scan and are missing here: 2.7.2, 2.7.3, 3.2, 3.3, 3.7, 5.3.3, 5.3.4, 5.3.5, 6.1.4, 6.1.5, 6.2.4, 6.2.5, 6.2.9, 6.2.10, 6.2.16, 6.3.3, 6.3.4, 6.3.8, 6.3.9, 7.4.3, 7.5.7, 7.5.8, 7.5.11, 7.5.16, 7.5.18, 7.10.1.8, 7.10.1.11, 7.10.1.12, 9.3.9, 9.3.12, 9.3.20, 9.3.21, 9.3.22, 9.4.7, 10.2.8, 11.3.2, 11.3.3, 11.3.4, 11.3.5, 11.3.6, 12.2.5, 12.2.6, 12.2.8, 12.2.9, 12.3.8."
+   ],
+   "file": "part-map-part-3.json"
+  },
+  {
+   "id": "map-part-4",
+   "short": "Part IV",
+   "title": "Manual of Accounting Procedure, Part IV: Scheme on disbursement of pension through nationalised banks",
+   "edition": "1997 edition (adopted 02.12.1997)",
+   "chapters": 26,
+   "items": 99,
+   "annexures": 28,
+   "known_gaps": [
+    "3 paragraph numbers were not found in the scan and are missing here: 10.4, 14.14, 22.2."
+   ],
+   "file": "part-map-part-4.json"
+  }
+ ],
+ "links": {
+  "file": "links.json",
+  "circulars": 158,
+  "links": 811
+ },
+ "files": {
+  "part-map-part-1.json": "0eb045ea4765dc1b9779c0527f63678ad2b4eb6fd245637bd8b09252e25bdead",
+  "part-map-part-2a.json": "c12131db5a84d6aba7e61cfc57f18ff28619aa95343a4def2ed2eb693684a97e",
+  "part-map-part-2b.json": "1680e9db57888957aa5bf4415d30efc0b84bea76cd8d04b8d8a192a949c2632b",
+  "part-map-part-3.json": "d7c7c9d9246993a1483c2ee76b07238875ee46015b7f3ce0cf742af9e75ca72b",
+  "part-map-part-4.json": "67f99f0d4762f0c3d93546f2fa8ff1bc37133d5f2bc21eddca448d0da8ac45a5",
+  "links.json": "4342942ffd95c2be365a420d42ec3ed1b766fa27c04997309848e48cf8e92f0d"
+ }
+}
