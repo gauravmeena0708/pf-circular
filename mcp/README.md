@@ -45,6 +45,23 @@ Example arguments
 }
 ```
 
+## Manual of Accounting Procedure tools
+
+The server also serves the EPFO Manual of Accounting Procedure (MAP), Parts I, II-A, II-B, III and IV, with the
+circulars linked to each paragraph. The data is in [data/map](../data/map) and is built in the pf-manuals repository
+by `tools/build_bundle.py`.
+
+- `search_map` finds MAP paragraphs and annexures by words or paragraph number, optionally within one part.
+- `get_map_para` returns a paragraph with its sub-paragraphs, or a chapter, and the circulars that amend,
+  supersede, clarify, apply or cite it, with official PDF links and the circular's own words.
+- `map_history` returns the 1997 text of a paragraph followed by the circulars that change it, in date order.
+- `get_circular_map_links` finds the MAP paragraphs that a circular is linked to.
+- `search_circulars` results include `map_references` when a circular is linked to the MAP.
+
+The MAP text is read from scanned copies by OCR, so check any quotation against the PDF page given. Part III is
+the edition before the 2024 revision. Each part lists the paragraph numbers the scan could not read. The links
+were read by one AI tool and checked by another; a history is not an official consolidated text.
+
 ## Local development
 
 Run these commands from this directory for local development and deployment.
