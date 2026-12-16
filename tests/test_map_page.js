@@ -9,7 +9,7 @@ const links = read('links.json');
 const parts = manifest.parts.map(p => read(p.file));
 
 // Manifest and files agree.
-assert.equal(manifest.parts.length, 5);
+assert.equal(manifest.parts.length, 7);
 for (const p of manifest.parts) assert.ok(fs.existsSync(`data/map/${p.file}`), p.file);
 assert.equal(links.links.length, manifest.links.links);
 
@@ -24,6 +24,7 @@ for (const link of links.links) {
 assert.deepEqual(D.parseHash('#map-part-1/14.6.4'), { part: 'map-part-1', para: '14.6.4' });
 assert.deepEqual(D.parseHash(D.hashFor('map-part-3', 'chapter 6')), { part: 'map-part-3', para: 'chapter 6' });
 assert.deepEqual(D.parseHash('#map-part-2b'), { part: 'map-part-2b', para: null });
+assert.deepEqual(D.parseHash('#pension-manual/2.4.1'), { part: 'pension-manual', para: '2.4.1' });
 assert.equal(D.parseHash('#changes'), null);
 
 // Search: a paragraph number ranks first; words must all appear.

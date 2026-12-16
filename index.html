@@ -1987,7 +1987,7 @@
                 tags.push(`<span class="badge-division">${escapeHtml(item.division)}${sub}</span>`);
             }
             const mapRefs = mapReferences.get(item.english_pdf_link) || mapReferences.get(item.hindi_pdf_link) || [];
-            const MAP_PART_NAMES = { 'map-part-1': 'I', 'map-part-2a': 'II-A', 'map-part-2b': 'II-B', 'map-part-3': 'III', 'map-part-4': 'IV' };
+            const MAP_PART_NAMES = { 'map-part-1': 'I', 'map-part-2a': 'II-A', 'map-part-2b': 'II-B', 'map-part-3': 'III', 'map-part-4': 'IV', 'pension-manual': 'Pension Manual', 'edli-manual': 'EDLI Manual' };
             const MAP_VERBS = { amends: 'amends', supersedes: 'supersedes', clarifies: 'clarifies', follows: 'applies', cites: 'cites' };
             for (const ref of mapRefs.slice(0, 4)) {
                 const partName = MAP_PART_NAMES[ref.part];

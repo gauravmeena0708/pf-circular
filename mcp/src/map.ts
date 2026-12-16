@@ -59,7 +59,15 @@ type Link = {
 };
 type Links = { version: number; circulars: Record<string, Circular>; links: Link[] };
 
-export const PART_IDS = ["map-part-1", "map-part-2a", "map-part-2b", "map-part-3", "map-part-4"] as const;
+export const PART_IDS = [
+	"map-part-1",
+	"map-part-2a",
+	"map-part-2b",
+	"map-part-3",
+	"map-part-4",
+	"pension-manual",
+	"edli-manual",
+] as const;
 const PART_ALIASES: Record<string, (typeof PART_IDS)[number]> = {
 	"1": "map-part-1",
 	i: "map-part-1",
@@ -71,6 +79,10 @@ const PART_ALIASES: Record<string, (typeof PART_IDS)[number]> = {
 	iii: "map-part-3",
 	"4": "map-part-4",
 	iv: "map-part-4",
+	pension: "pension-manual",
+	pensionmanual: "pension-manual",
+	edli: "edli-manual",
+	edlimanual: "edli-manual",
 };
 const CHANGES = new Set(["amends", "supersedes", "clarifies"]);
 
@@ -83,7 +95,7 @@ export function partId(value: string) {
 	const id = (PART_IDS as readonly string[]).includes(value.toLowerCase())
 		? (value.toLowerCase() as (typeof PART_IDS)[number])
 		: PART_ALIASES[key];
-	if (!id) throw new Error(`Unknown MAP part "${value}". Use I, II-A, II-B, III or IV.`);
+	if (!id) throw new Error(`Unknown MAP part "${value}". Use I, II-A, II-B, III, IV, Pension or EDLI.`);
 	return id;
 }
 
@@ -92,7 +104,9 @@ const partField = z
 	.trim()
 	.min(1)
 	.max(20)
-	.describe("MAP part: I, II-A, II-B, III or IV (or map-part-1 ... map-part-4)");
+	.describe(
+		"MAP part: I, II-A, II-B, III or IV (1997 editions), or Pension / EDLI for the 2024 Pension and EDLI Manuals that replace III and II-B",
+	);
 
 export const searchMapInput = z.object({
 	query: z.string().trim().min(1).max(200).describe("Words to find in the MAP text, or a paragraph number"),

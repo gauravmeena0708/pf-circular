@@ -24,6 +24,8 @@ test("part names and aliases", () => {
 	assert.equal(partId("II-A"), "map-part-2a");
 	assert.equal(partId("part iii"), "map-part-3");
 	assert.equal(partId("map-part-4"), "map-part-4");
+	assert.equal(partId("Pension"), "pension-manual");
+	assert.equal(partId("edli-manual"), "edli-manual");
 	assert.throws(() => partId("V"), /Unknown MAP part/);
 });
 

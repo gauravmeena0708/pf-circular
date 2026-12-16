@@ -8,10 +8,12 @@ Search EPFO circulars and retrieve the historical online claims timeline from an
 
 ## Manual of Accounting Procedure
 
-[map.html](map.html) shows the EPFO Manual of Accounting Procedure, Parts I to IV, chapter by chapter, with the
+[map.html](map.html) shows the EPFO Manual of Accounting Procedure, Parts I to IV (1997), and the 2024 Pension Manual
+and EDLI Manual that replace Parts III and II-B, chapter by chapter, with the
 circulars that amend, supersede, clarify, apply or cite each paragraph. It also has a search over the Manual and a
 table of all recorded changes. Circular search results carry MAP badges that open the linked paragraph. The data
-is in `data/map/`; its text is read from scans by OCR and the links were read by AI tools, so it is not an official
+is in `data/map/`; the 1997 text is read from scans by OCR, the 2024 manuals from their PDF text layer, and the links
+were read by AI tools, so it is not an official
 consolidated text.
 
 ## Features

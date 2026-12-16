@@ -47,7 +47,8 @@ Example arguments
 
 ## Manual of Accounting Procedure tools
 
-The server also serves the EPFO Manual of Accounting Procedure (MAP), Parts I, II-A, II-B, III and IV, with the
+The server also serves the EPFO Manual of Accounting Procedure (MAP), Parts I, II-A, II-B, III and IV (1997), and the
+2024 Pension Manual and EDLI Manual (part `Pension` / `EDLI`, replacing III and II-B), with the
 circulars linked to each paragraph. The data is in [data/map](../data/map) and is built in the pf-manuals repository
 by `tools/build_bundle.py`.
 

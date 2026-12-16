@@ -17,10 +17,10 @@
         return num === para || String(num).startsWith(`${para}.`);
     }
 
-    // "map-part-1/14.6.4" or "map-part-1/chapter 14" -> { part, para }
+    // "map-part-1/14.6.4", "pension-manual/2.4.1" or "map-part-1/chapter 14" -> { part, para }
     function parseHash(hash) {
         const text = decodeURIComponent(String(hash || '').replace(/^#/, ''));
-        const match = /^(map-part-[0-9a-z]+)(?:\/(.+))?$/.exec(text);
+        const match = /^(map-part-[0-9a-z]+|pension-manual|edli-manual)(?:\/(.+))?$/.exec(text);
         return match ? { part: match[1], para: match[2] || null } : null;
     }
 
